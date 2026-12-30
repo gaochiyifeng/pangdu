@@ -63,6 +63,8 @@ $libs = @(
     'ole32.lib',
     'user32.lib',
     'gdi32.lib',
+    'dwmapi.lib',
+    'imm32.lib',
     'avrt.lib',
     'strmiids.lib',
     'propsys.lib'

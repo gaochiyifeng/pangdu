@@ -42,7 +42,15 @@ func validateHostPassword(pw string) error {
 	return nil
 }
 
-func resolvePassword(flagPw string, useStdin bool, pwFile string, stdin io.Reader) (string, bool, error) {
+func validateClientPassword(pw string) error {
+	clean := strings.TrimSpace(pw)
+	if len(clean) < 4 {
+		return errors.New("access password must be at least 4 characters (use -password-stdin or -password-file)")
+	}
+	return nil
+}
+
+func resolvePasswordWithValidator(flagPw string, useStdin bool, pwFile string, stdin io.Reader, validate func(string) error) (string, bool, error) {
 	if useStdin {
 		if stdin == nil {
 			return "", false, errors.New("-password-stdin requested without readable stdin")
@@ -53,7 +61,7 @@ func resolvePassword(flagPw string, useStdin bool, pwFile string, stdin io.Reade
 			return "", false, fmt.Errorf("read password from stdin: %w", err)
 		}
 		pw := strings.TrimSpace(strings.TrimRight(line, "\r\n"))
-		return pw, false, validateHostPassword(pw)
+		return pw, false, validate(pw)
 	}
 	if path := strings.TrimSpace(pwFile); path != "" {
 		raw, err := os.ReadFile(path)
@@ -61,10 +69,14 @@ func resolvePassword(flagPw string, useStdin bool, pwFile string, stdin io.Reade
 			return "", false, fmt.Errorf("read password file %q: %w", path, err)
 		}
 		pw := strings.TrimSpace(string(raw))
-		return pw, false, validateHostPassword(pw)
+		return pw, false, validate(pw)
 	}
 	pw := strings.TrimSpace(flagPw)
-	return pw, pw != "", validateHostPassword(pw)
+	return pw, pw != "", validate(pw)
+}
+
+func resolvePassword(flagPw string, useStdin bool, pwFile string, stdin io.Reader) (string, bool, error) {
+	return resolvePasswordWithValidator(flagPw, useStdin, pwFile, stdin, validateHostPassword)
 }
 
 func main() {
@@ -84,8 +96,54 @@ func main() {
 		synthetic      = flag.Bool("synthetic", false, "Enable headless synthetic Annex-B H.264 + ADPCM stream mode")
 		syntheticFPS   = flag.Int("synthetic-fps", 0, "Override synthetic FPS (0 = follow client quality preset)")
 		syntheticAudio = flag.Bool("synthetic-audio", true, "Emit synthetic IMA-ADPCM blocks in synthetic mode")
+		viewMode       = flag.Bool("view", false, "Run as graphical PC-to-PC remote desktop viewer client (spawns viewer --view-pipe)")
+		directAddr     = flag.String("direct", "", "Viewer mode: direct host address (ip or ip:21128); tried first when combined with -server")
+		viewerExe      = flag.String("viewer-exe", "", "Viewer mode: path to pangdu-stream-cap.exe (defaults to -cap-exe or sibling executable)")
+		preset         = flag.String("preset", "", "Viewer mode: initial quality preset (ultra_smooth|eco|balanced|original; empty=auto)")
+		noAudio        = flag.Bool("no-audio", false, "Viewer mode: disable remote audio playback")
+		forceRelay     = flag.Bool("force-relay", false, "Viewer mode: skip LAN/P2P and force blind E2EE relay")
+		viewTitle      = flag.String("title", "", "Viewer mode: optional window title target label")
+		headlessFrames = flag.Int("headless-frames", 0, "Viewer mode: headless verification decoding N frames then exiting")
 	)
 	flag.Parse()
+
+	var extras []string
+	for _, part := range strings.Split(*extraServers, ",") {
+		if p := strings.TrimSpace(part); p != "" {
+			extras = append(extras, p)
+		}
+	}
+
+	if *viewMode {
+		resolvedPassword, usedCliFlag, err := resolvePasswordWithValidator(*password, *passwordStdin, *passwordFile, os.Stdin, validateClientPassword)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "PANGDU_VIEWER_ERROR: %v\n", err)
+			os.Exit(2)
+		}
+		if usedCliFlag {
+			log.Printf("WARNING: passing -password on command line is deprecated; use -password-stdin or -password-file")
+		}
+		ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+		defer stop()
+		code := runViewerMode(ctx, viewerRunConfig{
+			DirectAddr:       *directAddr,
+			DeviceCode:       *deviceCode,
+			Password:         resolvedPassword,
+			ServerAddr:       *serverAddr,
+			ExtraServerAddrs: extras,
+			RelayAddr:        *relayAddr,
+			AuthToken:        os.Getenv("PANGDU_RELAY_TICKET"),
+			AuthTokenFile:    *authTokenFile,
+			ViewerExe:        *viewerExe,
+			CapExeFallback:   *capExe,
+			Preset:           *preset,
+			NoAudio:          *noAudio,
+			ForceRelay:       *forceRelay,
+			Title:            *viewTitle,
+			HeadlessFrames:   *headlessFrames,
+		})
+		os.Exit(code)
+	}
 
 	resolvedPassword, usedCliFlag, err := resolvePassword(*password, *passwordStdin, *passwordFile, os.Stdin)
 	if err != nil {
@@ -93,13 +151,6 @@ func main() {
 	}
 	if usedCliFlag {
 		log.Printf("WARNING: passing -password on command line is deprecated and visible to local process listings; use -password-stdin or -password-file")
-	}
-
-	var extras []string
-	for _, part := range strings.Split(*extraServers, ",") {
-		if p := strings.TrimSpace(part); p != "" {
-			extras = append(extras, p)
-		}
 	}
 
 	host := stream.NewHost(stream.HostConfig{

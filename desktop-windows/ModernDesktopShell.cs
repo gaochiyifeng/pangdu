@@ -1668,37 +1668,23 @@ namespace Pangdu.Link
         {
             string target = peerTargetInput.Text.Trim();
             string pw = peerPasswordInput.Text.Trim();
-            if (target.Length == 0) { peerConnectStatus.ForeColor = DangerRed; peerConnectStatus.Text = "请输入对方 9 位原生远控 ID 或局域网 IP"; return; }
+            if (target.Length == 0) { peerConnectStatus.ForeColor = DangerRed; peerConnectStatus.Text = "请输入对方 9 位设备码或局域网 IP"; return; }
 
             string digits = new string(target.Where(Char.IsDigit).ToArray());
-            var lanMatch = discoveredLanPeers.FirstOrDefault(p => p.DeviceCode == digits || p.NativeP2pId == digits || p.Host == target);
+            var lanMatch = discoveredLanPeers.FirstOrDefault(p => p.DeviceCode == digits || p.NativeP2pId == digits || p.Host == target || (p.Host + ":" + p.Port) == target);
             var savedMatch = app.TunnelPrefs != null
-                ? app.TunnelPrefs.RemotePeers.FirstOrDefault(p => p.DeviceCode == digits || p.NativeP2pId == digits || p.Host == target)
+                ? app.TunnelPrefs.RemotePeers.FirstOrDefault(p => p.DeviceCode == digits || p.NativeP2pId == digits || p.Host == target || (p.Host + ":" + p.Port) == target)
                 : null;
 
-            // Fast path: if user wants standalone 60FPS window and entered a 9-digit native ID (or we already know its nativeP2pId) without needing quick command
-            if (!quickCommandOnly && pw.Length < 4)
+            if (pw.Length < 4 && savedMatch != null && !String.IsNullOrEmpty(savedMatch.AccessPassword))
             {
-                string knownNative = (lanMatch != null && !String.IsNullOrEmpty(lanMatch.NativeP2pId)) ? lanMatch.NativeP2pId
-                    : (savedMatch != null && !String.IsNullOrEmpty(savedMatch.NativeP2pId)) ? savedMatch.NativeP2pId
-                    : (digits.Length >= 6 && digits.Length <= 10 ? digits : "");
-                if (knownNative.Length >= 6)
-                {
-                    string err;
-                    if (NativeRemoteBridge.LaunchStandaloneViewer(knownNative, out err))
-                    {
-                        peerConnectStatus.ForeColor = Emerald;
-                        peerConnectStatus.Text = "● 已打开独立原生 60FPS 远程窗口 → " + NativeRemoteBridge.FormatNineDigits(knownNative);
-                    }
-                    else
-                    {
-                        peerConnectStatus.ForeColor = DangerRed;
-                        peerConnectStatus.Text = err;
-                    }
-                    return;
-                }
+                pw = savedMatch.AccessPassword.Trim();
+                peerPasswordInput.Text = pw;
+            }
+            if (pw.Length < 4)
+            {
                 peerConnectStatus.ForeColor = DangerRed;
-                peerConnectStatus.Text = "请输入对方 9 位原生远控 ID，或填 4 位以上密码以先同步对方远控 ID";
+                peerConnectStatus.Text = "请输入对方电脑的 4 位以上连接密码";
                 return;
             }
 
@@ -1706,11 +1692,81 @@ namespace Pangdu.Link
                 ? app.TunnelPrefs.RelayUrl : TunnelPreferences.DefaultRelayHint;
             string lanHintHost = lanMatch != null ? lanMatch.Host : (savedMatch != null ? savedMatch.Host : "");
             int lanHintPort = lanMatch != null ? lanMatch.Port : (savedMatch != null ? savedMatch.Port : TunnelPreferences.DefaultDirectPort);
+            string displayTitle = lanMatch != null && !String.IsNullOrEmpty(lanMatch.Name) ? lanMatch.Name
+                : (savedMatch != null && !String.IsNullOrEmpty(savedMatch.Name) ? savedMatch.Name : "");
+
+            // Native PangduStream v1 60FPS Graphical PC-to-PC Remote Desktop Viewer (Windows -> Windows / macOS)
+            if (!quickCommandOnly)
+            {
+                var pool = app.TunnelPrefs != null ? app.TunnelPrefs.RelayPool : null;
+                var primaryNode = pool != null ? pool.ActivePrimary() : null;
+                string streamTarget = target;
+                if (!PangduStreamHostBridge.LooksLikeDirectAddress(target))
+                {
+                    if (lanMatch != null && !String.IsNullOrEmpty(lanMatch.NativeP2pId)) streamTarget = lanMatch.NativeP2pId;
+                    else if (savedMatch != null && !String.IsNullOrEmpty(savedMatch.NativeP2pId)) streamTarget = savedMatch.NativeP2pId;
+                    else if (digits.Length >= 6) streamTarget = digits;
+                }
+
+                btnPeerConnect.Enabled = false;
+                btnPeerQuickCmd.Enabled = false;
+                peerConnectStatus.ForeColor = Amber;
+                peerConnectStatus.Text = "正在端到端加密连接对方 60FPS 远程桌面：" + target + "…";
+
+                Task.Run(() => PangduStreamHostBridge.LaunchPcViewer(streamTarget, pw, lanHintHost, primaryNode, pool, displayTitle)).ContinueWith(t => {
+                    if (IsDisposed || !IsHandleCreated) return;
+                    BeginInvoke((Action)delegate {
+                        btnPeerConnect.Enabled = true;
+                        btnPeerQuickCmd.Enabled = true;
+                        if (t.IsFaulted)
+                        {
+                            var ex = t.Exception != null ? t.Exception.GetBaseException() : null;
+                            peerConnectStatus.ForeColor = DangerRed;
+                            peerConnectStatus.Text = "连接失败：" + (ex != null ? ex.Message : "未知错误");
+                            return;
+                        }
+                        var res = t.Result;
+                        if (!res.Ok)
+                        {
+                            peerConnectStatus.ForeColor = DangerRed;
+                            peerConnectStatus.Text = "连接失败：" + res.Error;
+                            return;
+                        }
+                        string routeZh = PangduStreamHostBridge.RouteDisplayNameZh(res.Route);
+                        peerConnectStatus.ForeColor = Emerald;
+                        peerConnectStatus.Text = "● 已打开 60FPS 远程桌面窗口 → " + res.HostName + "（" + routeZh + "）";
+                        if (app.TunnelPrefs != null)
+                        {
+                            string savedHost = lanHintHost;
+                            if (String.IsNullOrEmpty(savedHost) && PangduStreamHostBridge.LooksLikeDirectAddress(target))
+                            {
+                                int colon = target.LastIndexOf(':');
+                                savedHost = (colon > 0 && target.IndexOf(':') == colon) ? target.Substring(0, colon) : target;
+                            }
+                            string savedCode = !PangduStreamHostBridge.LooksLikeDirectAddress(streamTarget) ? digits
+                                : (lanMatch != null ? lanMatch.DeviceCode : (savedMatch != null ? savedMatch.DeviceCode : ""));
+                            app.TunnelPrefs.UpsertPeer(new SavedRemotePeer {
+                                Name = !String.IsNullOrEmpty(res.HostName) ? res.HostName : (displayTitle.Length > 0 ? displayTitle : target),
+                                DeviceCode = savedCode,
+                                NativeP2pId = savedCode,
+                                Host = savedHost,
+                                Port = lanHintPort > 0 ? lanHintPort : TunnelPreferences.DefaultDirectPort,
+                                Fingerprint = savedMatch != null ? savedMatch.Fingerprint : "",
+                                Relay = relayUrl,
+                                AccessPassword = pw
+                            });
+                            app.TunnelPrefs.Save();
+                            SyncAll();
+                        }
+                    });
+                });
+                return;
+            }
 
             btnPeerConnect.Enabled = false;
             btnPeerQuickCmd.Enabled = false;
             peerConnectStatus.ForeColor = Amber;
-            peerConnectStatus.Text = "正在 IPv4 加密握手并获取原生 60FPS 远控 ID：" + target + "…";
+            peerConnectStatus.Text = "正在加密握手并打开远程命令通道：" + target + "…";
 
             Task.Run(() => PeerConnector.Connect(target, pw, relayUrl, lanHintHost, lanHintPort)).ContinueWith(t => {
                 if (IsDisposed || !IsHandleCreated) return;
@@ -1720,17 +1776,6 @@ namespace Pangdu.Link
                     if (t.IsFaulted)
                     {
                         var ex = t.Exception != null ? t.Exception.GetBaseException() : null;
-                        // Fallback: if target itself is a 9-digit Native ID, still launch standalone native 60FPS directly!
-                        if (!quickCommandOnly && digits.Length >= 6 && digits.Length <= 10)
-                        {
-                            string err;
-                            if (NativeRemoteBridge.LaunchStandaloneViewer(digits, out err))
-                            {
-                                peerConnectStatus.ForeColor = Emerald;
-                                peerConnectStatus.Text = "● 已直接拉起独立 60FPS 远程窗口 → " + NativeRemoteBridge.FormatNineDigits(digits);
-                                return;
-                            }
-                        }
                         peerConnectStatus.ForeColor = DangerRed;
                         peerConnectStatus.Text = "连接失败：" + (ex != null ? ex.Message : "未知错误");
                         return;
@@ -1753,24 +1798,8 @@ namespace Pangdu.Link
                         app.TunnelPrefs.Save();
                         SyncAll();
                     }
-                    if (quickCommandOnly)
-                    {
-                        using (conn)
-                            RunQuickPeerCommandModal(conn);
-                    }
-                    else
-                    {
-                        string nid = !String.IsNullOrEmpty(conn.NativeP2pId) ? conn.NativeP2pId : digits;
-                        conn.Dispose();
-                        string err;
-                        if (NativeRemoteBridge.LaunchStandaloneViewer(nid, out err))
-                            peerConnectStatus.Text = "● 已拉起独立原生 60FPS 远程桌面窗口 → " + conn.HostName + " (" + NativeRemoteBridge.FormatNineDigits(nid) + ")";
-                        else
-                        {
-                            peerConnectStatus.ForeColor = DangerRed;
-                            peerConnectStatus.Text = err;
-                        }
-                    }
+                    using (conn)
+                        RunQuickPeerCommandModal(conn);
                 });
             });
         }

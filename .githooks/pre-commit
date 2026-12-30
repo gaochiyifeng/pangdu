@@ -7,4 +7,8 @@ if [[ -n "${PANGDU_AUDIT_BLOCKLIST:-}" && -f "${PANGDU_AUDIT_BLOCKLIST}" ]]; the
 elif [[ -f "${HOME}/.pangdu-update-keys/private-blocklist.txt" ]]; then
   EXTRA_ARGS=(--extra-blocklist "${HOME}/.pangdu-update-keys/private-blocklist.txt")
 fi
-python3 "${ROOT}/tools/verify_opensource_clean.py" "${EXTRA_ARGS[@]}"
+PY=python3
+if ! "$PY" --version >/dev/null 2>&1; then
+  PY=python
+fi
+"$PY" "${ROOT}/tools/verify_opensource_clean.py" "${EXTRA_ARGS[@]}"

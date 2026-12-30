@@ -117,7 +117,25 @@ namespace Pangdu.Link
             NativeRemoteBridge.SuppressNativeTrayIcons(pool.ActivePrimary());
             NativeRemoteBridge.ReleaseTraySuppressionMutexes();
 
-            Console.WriteLine("NativeAndCommander PASS: {0} checks (3-region RelayPool, Unified Single-Password Sync, Tray Mutex Suppress, Real Commander, Zero-JPEG)", passed);
+            // 6. PangduStreamHostBridge native PC-to-PC graphical viewer launcher checks
+            Assert(PangduStreamHostBridge.NormalizeDirectStreamEndpoint("192.168.1.50") == "192.168.1.50:21128", "Bare IPv4 maps to stream port 21128");
+            Assert(PangduStreamHostBridge.NormalizeDirectStreamEndpoint("192.168.1.50:21120") == "192.168.1.50:21128", "Control tunnel port 21120 remaps to stream port 21128");
+            Assert(PangduStreamHostBridge.NormalizeDirectStreamEndpoint("127.0.0.1:29999") == "127.0.0.1:29999", "Custom direct stream port preserved");
+            Assert(PangduStreamHostBridge.NormalizeDirectStreamEndpoint("2001:db8::1") == "[2001:db8::1]:21128", "Bare IPv6 bracketed with port 21128");
+            Assert(PangduStreamHostBridge.LooksLikeDirectAddress("192.168.1.102") && !PangduStreamHostBridge.LooksLikeDirectAddress("508 769 757"), "Direct address vs 9-digit device code detection");
+            var viewPool = new RelayNodePool();
+            var vn1 = viewPool.AddCustom("N1", "SG", "203.0.113.10:21126", "203.0.113.10:21127", "", "");
+            viewPool.AddCustom("N2", "US", "198.51.100.20:21126", "198.51.100.20:21127", "", "");
+            var viewArgs = PangduStreamHostBridge.BuildViewerArgs("508 769 757", "192.168.1.50:21120", vn1, viewPool, @"C:\bin\pangdu-stream-cap.exe", @"C:\cfg\ticket", "PC-A");
+            string joinedViewArgs = String.Join(" ", viewArgs.ToArray());
+            Assert(viewArgs.Contains("-view") && viewArgs.Contains("-password-stdin") && !joinedViewArgs.Contains("-password "), "Viewer launcher uses -view and -password-stdin with zero CLI password");
+            Assert(joinedViewArgs.Contains("-direct 192.168.1.50:21128") && joinedViewArgs.Contains("-device-code 508769757"), "Viewer launcher combines LAN direct hint and 9-digit code");
+            Assert(joinedViewArgs.Contains("-server 203.0.113.10:21126") && joinedViewArgs.Contains("-extra-servers 198.51.100.20:21126") && joinedViewArgs.Contains("-auth-token-file"), "Viewer launcher forwards multi-node signaling failover and auth ticket file");
+            Assert(PangduStreamHostBridge.FormatViewerError("signaling dial_peer failed (host_offline): not found").Contains("不在线"), "Viewer error formatter translates host_offline");
+            Assert(PangduStreamHostBridge.FormatViewerError("authentication rejected (bad_auth): invalid").Contains("密码不正确"), "Viewer error formatter translates bad password");
+            Assert(PangduStreamHostBridge.FormatViewerError("signaling dial_peer failed (auth_required): token").Contains("登录胖嘟账号"), "Viewer error formatter translates auth_required");
+
+            Console.WriteLine("NativeAndCommander PASS: {0} checks (3-region RelayPool, Unified Single-Password Sync, Tray Mutex Suppress, Real Commander, PC Viewer Bridge)", passed);
         }
     }
 }

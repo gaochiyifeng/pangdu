@@ -30,6 +30,7 @@ flowchart LR
 
 ### 双向远程桌面
 - **手机控电脑（60FPS）**：覆盖 Windows（DXGI + Media Foundation）、macOS（ScreenCaptureKit + VideoToolbox）、Android（MediaCodec）与 iOS/iPadOS（VideoToolbox + Metal）硬件编解码，支持系统音频、剪贴板同步、多屏切换、缩放放大镜与完整虚拟键盘。
+- **电脑控电脑（60FPS）**：内置 Windows 原生图形播放器（Media Foundation H.264 硬解 + WASAPI 立体声音频），可直接连接远程 Windows 或 macOS 主机，支持键鼠、中文输入法、剪贴板同步、画质与多屏切换。
 - **电脑控手机（免 Root）**：在 Windows 桌面直接查看并操控已配对的安卓手机（MediaProjection + 无障碍兜底），支持鼠标点击、拖拽、滚轮与键盘输入。
 
 ### 网络穿透与安全

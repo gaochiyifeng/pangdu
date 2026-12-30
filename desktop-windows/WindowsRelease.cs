@@ -14,7 +14,7 @@ namespace Pangdu.Link
     internal sealed class WindowsRelease
     {
         internal const int CurrentCode = 14;
-        internal const int CurrentBatch = 98;
+        internal const int CurrentBatch = 99;
         internal const string CurrentName = "0.014";
         internal const string Root = BrandDefaults.WindowsUpdateRoot;
         private const int ManifestLimit = 65536;

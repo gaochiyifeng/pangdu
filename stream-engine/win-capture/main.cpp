@@ -1,9 +1,11 @@
-// Copyright (c) 2026 Pangdu. Dual-licensed under GNU GPL-3.0-only OR Pangdu Commercial License (see LICENSE and NOTICE).
+// Copyright (c) 2026 Pangdu. Licensed under the Apache License, Version 2.0.
 // PangduStream v1 — Native Windows 60FPS Capture, Hardware H.264, WASAPI Audio & SendInput Engine
 // CLI Modes:
-//   --list-monitors : Print JSON array of active monitors and exit 0
-//   --self-test     : Run 60-frame real benchmark + forced IDR + preset switch + IMA-ADPCM SNR test
-//   --pipe          : Production binary PDS1 stdin/stdout IPC streaming engine
+//   --list-monitors   : Print JSON array of active monitors and exit 0
+//   --self-test       : Run 60-frame real benchmark + forced IDR + preset switch + IMA-ADPCM SNR test
+//   --view-self-test  : Encode & hardware-decode 20 Annex-B H.264 frames via Media Foundation DecoderMF
+//   --pipe            : Production binary PDS1 stdin/stdout IPC host capture engine
+//   --view-pipe       : Native Windows 60FPS graphical remote desktop viewer (reads PDS1 from stdin)
 // 100% clean-room original C++17 / Win32. Zero third-party DLLs.
 
 #ifndef NOMINMAX
@@ -30,6 +32,7 @@
 #include "encoder_mf.hpp"
 #include "audio_wasapi.hpp"
 #include "input_win32.hpp"
+#include "viewer_win32.hpp"
 
 namespace {
 
@@ -519,6 +522,74 @@ int runPipeMode(int initialMonitorIdx, const std::string& initialPresetId, bool 
     return 0;
 }
 
+int runViewSelfTest() {
+    ScopedComMf sys;
+    if (!sys.mfOk) {
+        std::cout << "{\"ok\":false,\"error\":\"MFStartup failed\"}\n";
+        return 1;
+    }
+
+    constexpr int kW = 1280;
+    constexpr int kH = 720;
+    constexpr int kFrames = 20;
+
+    pds1::EncoderMF enc;
+    if (!enc.init(kW, kH, 60, 2500000, true)) {
+        std::cout << "{\"ok\":false,\"error\":\"EncoderMF init failed\"}\n";
+        return 1;
+    }
+    pds1::DecoderMF dec;
+    if (!dec.init(kW, kH)) {
+        std::cout << "{\"ok\":false,\"error\":\"DecoderMF init failed\"}\n";
+        return 1;
+    }
+
+    std::vector<uint8_t> bgra;
+    std::vector<uint8_t> nv12(static_cast<size_t>(kW) * static_cast<size_t>(kH) * 3u / 2u);
+    int encoded = 0;
+    int decoded = 0;
+    int nonBlack = 0;
+    int decW = 0, decH = 0;
+
+    auto onFrame = [&](const uint8_t* outBgra, int w, int h) {
+        ++decoded;
+        decW = w;
+        decH = h;
+        uint64_t sum = 0;
+        size_t px = static_cast<size_t>(w) * static_cast<size_t>(h);
+        size_t step = std::max<size_t>(1, px / 2048);
+        size_t cnt = 0;
+        for (size_t i = 0; i < px; i += step) {
+            sum += outBgra[i * 4] + outBgra[i * 4 + 1] + outBgra[i * 4 + 2];
+            ++cnt;
+        }
+        if (cnt > 0 && (sum / cnt) > 20) ++nonBlack;
+    };
+
+    for (int i = 0; i < kFrames + 3; ++i) {
+        pds1::CaptureEngine::generateTestPatternBgra(bgra, kW, kH, i);
+        pds1::CaptureEngine::bgraToNv12(bgra.data(), kW * 4, kW, kH, nv12.data(), kW, kH);
+        pds1::EncodedPacket pkt;
+        if (enc.encodeNv12(nv12.data(), nv12.size(), pkt) && !pkt.data.empty()) {
+            ++encoded;
+            dec.decodeAnnexB(pkt.data.data(), pkt.data.size(),
+                             static_cast<uint64_t>(i + 1) * 16666u, onFrame);
+        }
+    }
+    dec.flush(onFrame);
+
+    bool ok = (encoded >= kFrames) && (decoded >= kFrames) &&
+              (nonBlack >= kFrames) && (decW == kW) && (decH == kH);
+    std::cout << "{\"ok\":" << (ok ? "true" : "false")
+              << ",\"encoded\":" << encoded
+              << ",\"decoded\":" << decoded
+              << ",\"nonBlack\":" << nonBlack
+              << ",\"width\":" << decW
+              << ",\"height\":" << decH
+              << "}\n";
+    return ok ? 0 : 1;
+}
+
 } // namespace
 
 int main(int argc, char** argv) {
@@ -526,10 +597,15 @@ int main(int argc, char** argv) {
 
     bool modeListMonitors = false;
     bool modeSelfTest = false;
+    bool modeViewSelfTest = false;
     bool modePipe = false;
+    bool modeViewPipe = false;
     bool disableAudio = false;
+    bool headless = false;
+    int maxFrames = 0;
     int initialMonitor = 0;
     std::string initialPreset = "balanced";
+    std::string windowTitle;
 
     for (int i = 1; i < argc; ++i) {
         std::string arg = argv[i];
@@ -537,10 +613,20 @@ int main(int argc, char** argv) {
             modeListMonitors = true;
         } else if (arg == "--self-test") {
             modeSelfTest = true;
+        } else if (arg == "--view-self-test") {
+            modeViewSelfTest = true;
         } else if (arg == "--pipe") {
             modePipe = true;
+        } else if (arg == "--view-pipe") {
+            modeViewPipe = true;
         } else if (arg == "--no-audio") {
             disableAudio = true;
+        } else if (arg == "--headless") {
+            headless = true;
+        } else if (arg == "--max-frames" && i + 1 < argc) {
+            maxFrames = std::atoi(argv[++i]);
+        } else if (arg == "--title" && i + 1 < argc) {
+            windowTitle = argv[++i];
         } else if (arg == "--monitor" && i + 1 < argc) {
             initialMonitor = std::atoi(argv[++i]);
         } else if (arg == "--preset" && i + 1 < argc) {
@@ -550,12 +636,19 @@ int main(int argc, char** argv) {
 
     if (modeListMonitors) return runListMonitors();
     if (modeSelfTest)     return runSelfTest();
+    if (modeViewSelfTest) return runViewSelfTest();
     if (modePipe)         return runPipeMode(initialMonitor, initialPreset, disableAudio);
+    if (modeViewPipe) {
+        pds1::RemoteViewerApp viewer;
+        return viewer.runPipe(windowTitle, disableAudio, headless, maxFrames);
+    }
 
-    std::cerr << "PangduStream v1 Native Windows Capture Engine\n"
+    std::cerr << "PangduStream v1 Native Windows Capture & Viewer Engine\n"
               << "Usage:\n"
               << "  pangdu-stream-cap.exe --list-monitors\n"
               << "  pangdu-stream-cap.exe --self-test\n"
-              << "  pangdu-stream-cap.exe --pipe [--monitor N] [--preset ultra_smooth|eco|balanced|original] [--no-audio]\n";
+              << "  pangdu-stream-cap.exe --view-self-test\n"
+              << "  pangdu-stream-cap.exe --pipe [--monitor N] [--preset ultra_smooth|eco|balanced|original] [--no-audio]\n"
+              << "  pangdu-stream-cap.exe --view-pipe [--title NAME] [--no-audio] [--headless --max-frames N]\n";
     return 0;
 }

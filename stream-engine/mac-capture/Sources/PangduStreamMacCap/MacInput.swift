@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Pangdu (胖嘟). Dual-licensed under GNU GPL-3.0-only OR Pangdu Commercial License (see LICENSE and NOTICE).
+// Copyright (c) 2026 Pangdu (胖嘟). Licensed under the Apache License, Version 2.0.
 // macOS CoreGraphics CGEvent input injector + NSPasteboard bidirectional clipboard.
 // Translates PangduStream v1 `INPUT_EVENT` (Windows VK_* codes & normalized 0..1 mouse) to native macOS events.
 
@@ -208,7 +208,9 @@ final class MacInputInjector {
         "B": 11, "Q": 12, "W": 13, "E": 14, "R": 15, "Y": 16, "T": 17,
         "1": 18, "2": 19, "3": 20, "4": 21, "6": 22, "5": 23, "=": 24, "9": 25, "7": 26,
         "-": 27, "8": 28, "0": 29, "]": 30, "O": 31, "U": 32, "[": 33, "I": 34, "P": 35,
-        "L": 37, "J": 38, "'": 39, "K": 40, ";": 41, "\\": 42, ",": 43, "/": 44, "N": 45, "M": 46, ".": 47, "`": 50
+        "L": 37, "J": 38, "'": 39, "K": 40, ";": 41, "\\": 42, ",": 43, "/": 44, "N": 45, "M": 46, ".": 47, "`": 50,
+        "VK_OEM_PLUS": 24, "VK_OEM_MINUS": 27, "VK_OEM_COMMA": 43, "VK_OEM_PERIOD": 47,
+        "VK_OEM_1": 41, "VK_OEM_2": 44, "VK_OEM_3": 50, "VK_OEM_4": 33, "VK_OEM_5": 42, "VK_OEM_6": 30, "VK_OEM_7": 39
     ]
 
     static func mapVkToMacKeyCode(_ raw: String) -> CGKeyCode? {

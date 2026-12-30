@@ -30,6 +30,7 @@ flowchart LR
 
 ### Remote Desktop & Reverse Control
 - **Phone → PC (60FPS)**: Hardware-accelerated capture and decoding across Windows (DXGI + Media Foundation), macOS (ScreenCaptureKit + VideoToolbox), Android (MediaCodec), and iOS/iPadOS (VideoToolbox + Metal), with system audio, clipboard sync, multi-monitor switching, zoom/magnifier, and virtual keyboard.
+- **PC → PC (60FPS)**: Native Windows graphical viewer (Media Foundation H.264 decoder + WASAPI audio) connecting directly to remote Windows or macOS hosts with keyboard, mouse, IME text input, clipboard sync, quality presets, and multi-monitor switching.
 - **PC → Android (No Root)**: View and control a paired Android phone from your Windows desktop using MediaProjection (with Accessibility fallback) and full mouse/keyboard input.
 
 ### Networking & Security

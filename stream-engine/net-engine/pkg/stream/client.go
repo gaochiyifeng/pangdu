@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Pangdu (胖嘟). Dual-licensed under GNU GPL-3.0-only OR Pangdu Commercial License (see LICENSE and NOTICE).
+// Copyright (c) 2026 Pangdu (胖嘟). Licensed under the Apache License, Version 2.0.
 // PangduStream v1 Client Engine: direct LAN/Mesh dial, multi-STUN + simultaneous UDP P2P hole-punching,
 // signaling-assisted blind E2EE relay fallback, X25519 + HKDF-SHA256 + AES-256-GCM + password AUTH.
 
@@ -11,6 +11,7 @@ import (
 	"errors"
 	"fmt"
 	"net"
+	"os"
 	"strconv"
 	"strings"
 	"time"
@@ -21,17 +22,55 @@ import (
 
 // ClientConfig configures a PangduStream client connection attempt.
 type ClientConfig struct {
-	DirectAddr    string        // Direct host TCP address (e.g. "127.0.0.1:21128")
-	ServerAddr    string        // Signaling server TCP address (e.g. "127.0.0.1:21126")
-	RelayAddr     string        // Optional explicit relay TCP address override
-	DeviceCode    string        // Target device code (used with ServerAddr)
-	Password      string        // Access password
-	ClientName    string        // Reported in Client HELLO
-	WantAudio     bool          // Request AUDIO_ADPCM stream
-	InitialPreset string        // Optional preset override; empty => "ultra_smooth" relay, "eco" p2p_udp, "balanced" lan/mesh
-	ForceRelay    bool          // Skip direct LAN/Mesh/UDP-P2P attempts and force blind E2EE relay
-	SkipLanProbe  bool          // Skip signaling-discovered LAN/Mesh TCP attempts (useful to test UDP P2P directly)
-	Timeout       time.Duration // Connection + handshake timeout (default 10s)
+	DirectAddr       string        // Optional direct host TCP address (e.g. "127.0.0.1:21128"); if ServerAddr is also set, tried first then falls back
+	ServerAddr       string        // Primary signaling server TCP address (e.g. "127.0.0.1:21126")
+	ExtraServerAddrs []string      // Optional additional signaling servers for failover when host is registered on another node
+	RelayAddr        string        // Optional explicit relay TCP address override for primary ServerAddr
+	AuthToken        string        // Optional static pdt1 relay auth ticket
+	AuthTokenFile    string        // Optional file containing pdt1 relay auth ticket (hot-read on dial)
+	DeviceCode       string        // Target device code (used with ServerAddr)
+	Password         string        // Access password
+	ClientName       string        // Reported in Client HELLO
+	WantAudio        bool          // Request AUDIO_ADPCM stream
+	InitialPreset    string        // Optional preset override; empty => "ultra_smooth" relay, "eco" p2p_udp, "balanced" lan/mesh
+	ForceRelay       bool          // Skip direct LAN/Mesh/UDP-P2P attempts and force blind E2EE relay
+	SkipLanProbe     bool          // Skip signaling-discovered LAN/Mesh TCP attempts (useful to test UDP P2P directly)
+	Timeout          time.Duration // Connection + handshake timeout (default 10s)
+}
+
+func resolveClientAuthToken(cfg ClientConfig) string {
+	if path := strings.TrimSpace(cfg.AuthTokenFile); path != "" {
+		if raw, err := os.ReadFile(path); err == nil {
+			if tok := strings.TrimSpace(string(raw)); tok != "" {
+				return tok
+			}
+		}
+	}
+	if tok := strings.TrimSpace(cfg.AuthToken); tok != "" {
+		return tok
+	}
+	return strings.TrimSpace(os.Getenv("PANGDU_RELAY_TICKET"))
+}
+
+func clientSignalServers(cfg ClientConfig) []string {
+	seen := make(map[string]struct{}, 1+len(cfg.ExtraServerAddrs))
+	out := make([]string, 0, 1+len(cfg.ExtraServerAddrs))
+	add := func(raw string) {
+		s := strings.TrimSpace(raw)
+		if s == "" {
+			return
+		}
+		if _, ok := seen[s]; ok {
+			return
+		}
+		seen[s] = struct{}{}
+		out = append(out, s)
+	}
+	add(cfg.ServerAddr)
+	for _, extra := range cfg.ExtraServerAddrs {
+		add(extra)
+	}
+	return out
 }
 
 // ClientSession represents an authenticated, E2EE-protected PDS1 client session.
@@ -93,20 +132,32 @@ func DialClient(ctx context.Context, cfg ClientConfig) (*ClientSession, error) {
 		err       error
 	)
 
-	if strings.TrimSpace(cfg.DirectAddr) != "" {
-		conn, err = netutil.DialTCPPhysical(ctx, cfg.DirectAddr, cfg.Timeout)
-		if err != nil {
-			return nil, fmt.Errorf("direct dial %s: %w", cfg.DirectAddr, err)
+	directAddr := strings.TrimSpace(cfg.DirectAddr)
+	sigServers := clientSignalServers(cfg)
+
+	if directAddr != "" && !cfg.ForceRelay {
+		directTimeout := cfg.Timeout
+		if len(sigServers) > 0 && directTimeout > 1500*time.Millisecond {
+			directTimeout = 1500 * time.Millisecond
 		}
-		endpoint = cfg.DirectAddr
-		routeHint = netutil.ClassifyRoute(conn.RemoteAddr())
-	} else if strings.TrimSpace(cfg.ServerAddr) != "" {
-		conn, routeHint, endpoint, err = dialViaSignaling(ctx, cfg)
-		if err != nil {
-			return nil, err
+		conn, err = netutil.DialTCPPhysical(ctx, directAddr, directTimeout)
+		if err == nil {
+			endpoint = directAddr
+			routeHint = netutil.ClassifyRoute(conn.RemoteAddr())
+		} else if len(sigServers) == 0 {
+			return nil, fmt.Errorf("direct dial %s: %w", directAddr, err)
 		}
-	} else {
-		return nil, errors.New("stream: either DirectAddr or ServerAddr must be specified")
+	}
+
+	if conn == nil {
+		if len(sigServers) > 0 {
+			conn, routeHint, endpoint, err = dialViaSignaling(ctx, cfg, sigServers)
+			if err != nil {
+				return nil, err
+			}
+		} else {
+			return nil, errors.New("stream: either DirectAddr or ServerAddr must be specified")
+		}
 	}
 
 	if tc, ok := conn.(*net.TCPConn); ok {
@@ -134,11 +185,39 @@ func DialClient(ctx context.Context, cfg ClientConfig) (*ClientSession, error) {
 	return sess, nil
 }
 
-func dialViaSignaling(ctx context.Context, cfg ClientConfig) (net.Conn, string, string, error) {
+func dialViaSignaling(ctx context.Context, cfg ClientConfig, servers []string) (net.Conn, string, string, error) {
 	if strings.TrimSpace(cfg.DeviceCode) == "" {
 		return nil, "", "", errors.New("stream: DeviceCode is required when dialing via ServerAddr")
 	}
+	var lastErr error
+	primaryServer := strings.TrimSpace(cfg.ServerAddr)
+	for i, srv := range servers {
+		relayOverride := ""
+		if srv == primaryServer {
+			relayOverride = cfg.RelayAddr
+		}
+		subCfg := cfg
+		subCfg.ServerAddr = srv
+		subCfg.RelayAddr = relayOverride
+		if len(servers) > 1 && subCfg.Timeout > 6*time.Second && i < len(servers)-1 {
+			subCfg.Timeout = 6 * time.Second
+		}
+		conn, route, ep, err := dialViaSingleSignaling(ctx, subCfg)
+		if err == nil {
+			return conn, route, ep, nil
+		}
+		lastErr = err
+		if ctx.Err() != nil {
+			return nil, "", "", ctx.Err()
+		}
+	}
+	if lastErr != nil {
+		return nil, "", "", lastErr
+	}
+	return nil, "", "", errors.New("stream: no signaling servers available")
+}
 
+func dialViaSingleSignaling(ctx context.Context, cfg ClientConfig) (net.Conn, string, string, error) {
 	var (
 		udpConn       *net.UDPConn
 		clientPubUDPs []string
@@ -172,6 +251,7 @@ func dialViaSignaling(ctx context.Context, cfg ClientConfig) (net.Conn, string, 
 	}
 	req := pds1.SignalMessage{
 		Type:              "dial_peer",
+		AuthToken:         resolveClientAuthToken(cfg),
 		DeviceCode:        cfg.DeviceCode,
 		ClientName:        cfg.ClientName,
 		ClientPubUDPAddr:  primaryClientPub,
