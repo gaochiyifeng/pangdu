@@ -1,0 +1,24 @@
+{
+  "platform": "meituan",
+  "package": "com.sankuai.meituan",
+  "open": {
+    "uri": "imeituan://www.meituan.com/search?q={keyword}",
+    "fallback": "launch_and_search"
+  },
+  "steps": [
+    {"do": "wait_text", "any": ["外卖", "搜索"], "timeout_ms": 8000},
+    {"do": "tap_text", "text": "{shop}"},
+    {"do": "wait_text", "any": ["月售", "起送", "评价"], "timeout_ms": 8000},
+    {"do": "find_item", "text": "{dish}", "scroll_max": 6},
+    {
+      "do": "read",
+      "fields": {
+        "price": "item_price",
+        "delivery_fee": "text_after:配送费",
+        "discounts": "texts_matching:满\\d+减\\d+",
+        "packing_fee": "text_after:打包费"
+      }
+    }
+  ],
+  "stop_words": ["提交订单", "去支付", "立即支付", "确认支付", "极速支付"]
+}

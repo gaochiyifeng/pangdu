@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity android:name="cn.pocket.assistant.background.BackgroundFixtureActivity"
+            android:exported="true" android:process=":background_fixture" android:enableOnBackInvokedCallback="false"
+            android:theme="@android:style/Theme.Material.Light.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <provider android:name="cn.pocket.assistant.background.BackgroundFixtureProvider"
+            android:authorities="cn.pocket.assistant.test.background-fixture" android:exported="true" android:process=":background_fixture" />
+    </application>
+</manifest>

@@ -1,0 +1,39 @@
+:root {
+  --paper: #faf9f7;
+  --surface: #fff;
+  --ink: #242228;
+  --muted: #66636b;
+  --line: #dedbdc;
+  --plum: #623c73;
+  --plum-light: #eee8f3;
+  --sage: #426456;
+  --sage-light: #e5eee8;
+  --focus: #77518b;
+  font-family: "Segoe UI", "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-synthesis: none;
+  -webkit-text-size-adjust: 100%;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+button, input, textarea, select { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button:not(:disabled), select { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.pd-icon { display: inline-block; flex-shrink: 0; vertical-align: middle; pointer-events: none; }
+.brand-mark {
+  --mark-size: 34px;
+  display: inline-grid; position: relative; width: var(--mark-size); height: var(--mark-size);
+  flex:none; background:transparent url("assets/pangdu-app.svg") center / contain no-repeat;
+  vertical-align:middle; place-items:center;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

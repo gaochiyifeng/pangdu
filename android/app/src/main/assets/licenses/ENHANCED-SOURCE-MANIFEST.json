@@ -1,0 +1,143 @@
+{
+  "checked": "2026-11-07",
+  "files": [
+    {
+      "file": "libadb-3.1.1-COPYING.txt",
+      "url": "https://raw.githubusercontent.com/MuntashirAkon/libadb-android/c849886ebc6d48e7b46d967e78a6bb65c90c3b74/COPYING",
+      "bytes": 483,
+      "sha256": "dd5314a7504dc2c80aba35db43a8db2f9362bd5768af07e94539a3e2b6fc3275"
+    },
+    {
+      "file": "libadb-3.1.1-Apache-2.0.txt",
+      "url": "https://raw.githubusercontent.com/MuntashirAkon/libadb-android/c849886ebc6d48e7b46d967e78a6bb65c90c3b74/LICENSES/Apache-2.0",
+      "bytes": 10001,
+      "sha256": "4557de501c3a82094c239a4d74e2e29993c188f6ebb28b668fedf942938e44f1"
+    },
+    {
+      "file": "libadb-3.1.1-BSD-3-Clause.txt",
+      "url": "https://raw.githubusercontent.com/MuntashirAkon/libadb-android/c849886ebc6d48e7b46d967e78a6bb65c90c3b74/LICENSES/BSD-3-Clause",
+      "bytes": 1844,
+      "sha256": "8a094def3661adcb92d2e9f462052fe2bd6365ecf659f229ae9703bd4c412024"
+    },
+    {
+      "file": "libadb-3.1.1-MIT.txt",
+      "url": "https://raw.githubusercontent.com/MuntashirAkon/libadb-android/c849886ebc6d48e7b46d967e78a6bb65c90c3b74/LICENSES/MIT",
+      "bytes": 1568,
+      "sha256": "57a5669100695db12465be9fb3995322e87da6aa64d06cccdbccbb53b1839821"
+    },
+    {
+      "file": "libsu-6.0.0-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/topjohnwu/libsu/8c3e80ffe466b89ff875471e542d77e6a1b480c5/LICENSE",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "file": "Shizuku-API-13.1.5-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/RikkaApps/Shizuku-API/fc653fa67b73388be5643763d30a5b11fec2c7cb/LICENSE",
+      "bytes": 1062,
+      "sha256": "64870037f294b6f2b75c8ebe77cc0702acb3b64f86b4b0e58bf8558525303686"
+    },
+    {
+      "file": "Conscrypt-2.5.3-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/google/conscrypt/fd209de6167201e4f3bca5b99c6db9f08d1843c6/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "file": "Conscrypt-2.5.3-NOTICE.txt",
+      "url": "https://raw.githubusercontent.com/google/conscrypt/fd209de6167201e4f3bca5b99c6db9f08d1843c6/NOTICE",
+      "bytes": 1097,
+      "sha256": "378a858f72823759ec0cff19b32e70b7d355dbf8f5810df484dc5e3d60ea8dbd"
+    },
+    {
+      "file": "Conscrypt-2.5.3-Harmony-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/google/conscrypt/fd209de6167201e4f3bca5b99c6db9f08d1843c6/licenses/LICENSE.harmony.txt",
+      "bytes": 11357,
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+    },
+    {
+      "file": "Conscrypt-2.5.3-Netty-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/google/conscrypt/fd209de6167201e4f3bca5b99c6db9f08d1843c6/licenses/LICENSE.netty.txt",
+      "bytes": 11357,
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+    },
+    {
+      "file": "Conscrypt-BoringSSL-49f0329-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/google/boringssl/49f0329110a1d93a5febc2bceceedc655d995420/LICENSE",
+      "bytes": 12517,
+      "sha256": "60bd7c54856bf9387221bde5ab55d516d7cea15870d0fed69406bcd1c8ec7c9d"
+    },
+    {
+      "file": "BouncyCastle-1.81-LICENSE.html",
+      "url": "https://raw.githubusercontent.com/bcgit/bc-java/228211ecb973fe87fdd0fc4ab16ba0446ec1a29c/LICENSE.html",
+      "bytes": 1175,
+      "sha256": "edbbb10380b1271998b867a2e36b1cbee226e03d438726e1a91f80c5dde11849"
+    },
+    {
+      "file": "SPAKE2-LGPL-3.0.txt",
+      "url": "https://raw.githubusercontent.com/MuntashirAkon/spake2-java/7615ddd680b990e14513ebb66eac4cb0dbf82464/LICENSE",
+      "bytes": 7651,
+      "sha256": "a5681bf9b05db14d86776930017c647ad9e6e56ff6bbcfdf21e5848288dfaf1b"
+    },
+    {
+      "file": "GPL-3.0.txt",
+      "url": "https://www.gnu.org/licenses/gpl-3.0.txt",
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "file": "sources/spake2-java-2.2.1-7615ddd.zip",
+      "url": "https://codeload.github.com/MuntashirAkon/spake2-java/zip/7615ddd680b990e14513ebb66eac4cb0dbf82464",
+      "bytes": 115508,
+      "sha256": "7c8cf3220d9b528a21093b4cc78bd2b4616fba3c3209877d7194aa9e6c149434"
+    },
+    {
+      "file": "sources/spake2-c-0d15933.zip",
+      "url": "https://codeload.github.com/MuntashirAkon/spake2-c/zip/0d15933e5ba3e662cb01245a7ac0dc9fca3eac31",
+      "bytes": 38936,
+      "sha256": "0f1ae5da428e4f8ddea49e0e33dcfe07d2ac2114443793b8508bdc4dd48e1eec"
+    },
+    {
+      "file": "sources/libadb-android-3.1.1-c849886.zip",
+      "url": "https://codeload.github.com/MuntashirAkon/libadb-android/zip/c849886ebc6d48e7b46d967e78a6bb65c90c3b74",
+      "bytes": 242114,
+      "sha256": "236fe2cc16577a0dceccf594ed6f3ada7d09f84d203f95210321932fbbf69abe"
+    },
+    {
+      "file": "sources/libsu-6.0.0-8c3e80f.zip",
+      "url": "https://codeload.github.com/topjohnwu/libsu/zip/8c3e80ffe466b89ff875471e542d77e6a1b480c5",
+      "bytes": 216895,
+      "sha256": "48b4ff531cd1560f65d2f11b73a4e35b3f06225900cc1306d10fa9de32860582"
+    },
+    {
+      "file": "sources/documentfile-1.0.1-sources.jar",
+      "url": "https://dl.google.com/dl/android/maven2/androidx/documentfile/documentfile/1.0.1/documentfile-1.0.1-sources.jar",
+      "bytes": 10972,
+      "sha256": "d5ae9d7e747f23370dda8ad6891986c4ba67c31225078e6a6a820e566bd4e632"
+    },
+    {
+      "file": "sources/shizuku-api-13.1.5-sources.jar",
+      "url": "https://repo.maven.apache.org/maven2/dev/rikka/shizuku/api/13.1.5/api-13.1.5-sources.jar",
+      "bytes": 14198,
+      "sha256": "93b2f52a40beded05b6521bae3a423380fd1916b543af6be6ef9d292c1b9cebd"
+    },
+    {
+      "file": "sources/shizuku-provider-13.1.5-sources.jar",
+      "url": "https://repo.maven.apache.org/maven2/dev/rikka/shizuku/provider/13.1.5/provider-13.1.5-sources.jar",
+      "bytes": 3966,
+      "sha256": "b970c8e3d1354729bbb59f46313180f2bf475a5a619045c6b25a91d8bb7b9d12"
+    },
+    {
+      "file": "sources/shizuku-aidl-13.1.5-sources.jar",
+      "url": "https://repo.maven.apache.org/maven2/dev/rikka/shizuku/aidl/13.1.5/aidl-13.1.5-sources.jar",
+      "bytes": 9104,
+      "sha256": "2c5207da142aa9aa464d1630559f1c7ddbc896fdb84a22efa8d09fa0d47f18a2"
+    },
+    {
+      "file": "sources/shizuku-shared-13.1.5-sources.jar",
+      "url": "https://repo.maven.apache.org/maven2/dev/rikka/shizuku/shared/13.1.5/shared-13.1.5-sources.jar",
+      "bytes": 1806,
+      "sha256": "5b062211624678129fd332fc2e5a1cb228f441b49c3c5aef96b72f2352c7f9f9"
+    }
+  ]
+}

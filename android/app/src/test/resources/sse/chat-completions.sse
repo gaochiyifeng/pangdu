@@ -1,0 +1,16 @@
+data: {"id":"chat-1","model":"test-model","choices":[{"index":0,"delta":{"role":"assistant"},"finish_reason":null}]}
+
+data: {"id":"chat-1","model":"test-model","choices":[{"index":0,"delta":{"reasoning_content":"先判断"},"finish_reason":null}]}
+
+data: {"id":"chat-1","model":"test-model","choices":[{"index":0,"delta":{"content":"正在打开"},"finish_reason":null}]}
+
+data: {"id":"chat-1","model":"test-model","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"id":"call-1","type":"function","function":{"name":"open_app","arguments":"{\""}}]},"finish_reason":null}]}
+
+data: {"id":"chat-1","model":"test-model","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"name\":\"设置\"}"}}]},"finish_reason":null}]}
+
+data: {"id":"chat-1","model":"test-model","choices":[{"index":0,"delta":{},"finish_reason":"tool_calls"}]}
+
+data: {"id":"chat-1","model":"test-model","choices":[],"usage":{"prompt_tokens":12,"completion_tokens":5,"total_tokens":17,"prompt_tokens_details":{"cached_tokens":2}}}
+
+data: [DONE]
+

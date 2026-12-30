@@ -1,0 +1,6 @@
+data: {"modelVersion":"test-model","candidates":[{"content":{"role":"model","parts":[{"text":"正在检查"}]}}]}
+
+data: {"modelVersion":"test-model","candidates":[{"content":{"role":"model","parts":[{"text":"内部判断","thought":true,"thoughtSignature":"gemini-signature"},{"functionCall":{"id":"native-1","name":"read_screen","args":{}}}]}}]}
+
+data: {"modelVersion":"test-model","candidates":[{"content":{"role":"model","parts":[]},"finishReason":"STOP"}],"usageMetadata":{"promptTokenCount":9,"candidatesTokenCount":4,"thoughtsTokenCount":2,"totalTokenCount":15}}
+

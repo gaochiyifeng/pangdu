@@ -1,0 +1,10 @@
+{
+  "packageName": "cn.pocket.assistant",
+  "versionName": "0.013",
+  "versionCode": 13,
+  "minSdk": 31,
+  "sizeBytes": 98768421,
+  "sha256": "7797e6d965ec3b50e8e1ca0d5e4a284a9d3887df0684d2fc85dea791daeb4a6f",
+  "apkUrl": "https://legacy.example.com/pangdu-updates/apks/pangdu-0.013-13-7797e6d965ec.apk",
+  "notes": "v0.013 正式上线版：三端全量上线。采用纯净高帧率全彩 3D 角色与宠物多姿态连贯动画，彻底消除残影与面部切片；支持同一对话跨厂商自由换模型与独立记账；全套用户账号、个人中心、管理后台与后端接口全量交付。"
+}

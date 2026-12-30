@@ -1,0 +1,29 @@
+# Optional Self-Hosted Headscale + Embedded DERP config for Pangdu Mesh Mode (100.64.0.0/10)
+# Enable via: ./install.sh --with-headscale
+server_url: https://__PUBLIC_DOMAIN__
+listen_addr: 0.0.0.0:8080
+metrics_listen_addr: 127.0.0.1:9090
+noise:
+  private_key_path: /var/lib/headscale/noise_private.key
+prefixes:
+  v4: 100.64.0.0/10
+  v6: fd7a:115c:a1e0::/48
+derp:
+  server:
+    enabled: true
+    region_id: 999
+    region_code: "pangdu-self"
+    region_name: "Pangdu Self-Hosted DERP"
+    stun_listen_addr: "0.0.0.0:3478"
+    private_key_path: /var/lib/headscale/derp_server_private.key
+    automatically_add_embedded_derp_region: true
+    ipv4: __PUBLIC_HOST__
+  urls: []
+  auto_update_enabled: false
+database:
+  type: sqlite
+  sqlite:
+    path: /var/lib/headscale/db.sqlite
+dns:
+  magic_dns: true
+  base_domain: pangdu.internal

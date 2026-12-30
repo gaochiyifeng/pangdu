@@ -1,0 +1,28 @@
+.app-head{gap:5px}.app-head .thread-label{padding-inline:3px}
+.model-bar button,.model-bar span{min-width:0}.model-bar span{overflow:hidden;text-overflow:ellipsis}
+.model-bar #choose-model{margin-right:auto}
+.md-copy{font-size:14px;line-height:1.72;color:var(--ink);min-width:0;overflow-wrap:anywhere}
+.large-type .md-copy{font-size:17px}
+.md-copy :is(h1,h2,h3,h4,h5,h6){font-size:1.08em;font-weight:680;line-height:1.4;margin:.75em 0 .35em}
+.md-copy h1{font-size:1.3em}.md-copy h2{font-size:1.18em}.md-copy>:first-child{margin-top:0}
+.md-copy p{margin:.5em 0}.md-copy ul,.md-copy ol{padding-inline-start:1.4em;margin:.45em 0}.md-copy blockquote{border-inline-start:3px solid var(--plum);padding-inline-start:10px;margin:.6em 0;color:var(--muted)}
+.md-copy pre,.file-plain{max-width:100%;overflow:auto;white-space:pre;tab-size:2;margin:.65em 0;background:var(--wash);border:1px solid var(--line);border-radius:6px;padding:10px;font-size:12px}
+.md-copy :not(pre)>code{background:var(--wash);border-radius:3px;padding:.06em .25em}.md-copy a{color:var(--plum);text-decoration:underline}
+.md-table{width:100%;max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:6px;margin:9px 0 11px;scrollbar-width:thin}
+.md-table table{width:100%;border-collapse:collapse;font-size:.9em;line-height:1.45;font-variant-numeric:tabular-nums}.md-table th,.md-table td{text-align:left;border-bottom:1px solid var(--line);padding:8px;white-space:nowrap}
+.md-table th{background:var(--wash);font-weight:620}.md-table tr:last-child td{border:0}.md-table tbody td:last-child{color:var(--plum)}
+.trace-card{border:1px solid var(--line);border-radius:7px;margin:6px 0 12px;color:var(--muted)}.trace-card summary{display:flex;gap:7px;align-items:center;cursor:pointer;min-height:37px;padding:5px 8px;list-style:none}
+.trace-card summary::-webkit-details-marker{display:none}.trace-card summary b{font-size:12px;font-weight:600;color:var(--ink);min-width:0;overflow-wrap:anywhere}.trace-card summary small{margin-inline-start:auto;font-size:10px;white-space:nowrap}
+.trace-symbol{width:22px;height:22px;display:grid;place-items:center;background:var(--wash);color:var(--plum);border-radius:5px}
+.trace-card[open] summary>svg:last-child{transform:rotate(180deg)}.trace-card ol{list-style:none;padding:1px 12px 8px;display:grid;gap:4px}.trace-card li{display:flex;gap:7px;align-items:center;font-size:12px}.trace-card .done svg{color:var(--green)}
+.bot-byline .msg-menu{margin-inline-start:auto;color:var(--muted);height:29px;min-width:33px}.file-photo{display:block;max-width:100%;max-height:56vh;object-fit:contain}
+.app-preview #jump-latest{position:absolute;z-index:2;right:14px;bottom:calc(var(--compose-height,150px) + 21px);background:var(--paper);box-shadow:0 1px 5px #46394a25;border:1px solid var(--line);border-radius:5px;font-size:11px;padding:4px 7px;display:flex;align-items:center;gap:2px}.app-preview #jump-latest svg{width:13px}
+.found-msg{outline:1px dashed var(--plum);outline-offset:3px}.panel-body label.choice{cursor:pointer}
+.app-preview .quick-tile{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;color:var(--plum);border-radius:6px;background:var(--wash)}
+.chat-turn{min-width:0}.compose{position:relative}.app-preview .attachment-chip{max-width:100%;overflow-wrap:anywhere}.chat-turn .attachment-chip{border:1px solid var(--line)}
+.app-preview .user-bubble.md-copy{white-space:normal}.user-bubble.md-copy> :last-child{margin-bottom:0}
+.draft-file{display:flex;align-items:center;gap:3px}.draft-file .attachment-chip{min-width:0}.draft-file .attachment-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.draft-file .icon-button{width:32px;height:32px}
+.phone-screen:has(.intro-screen) #screen-overlay{inset:0;z-index:10}
+.intro-screen{touch-action:none;user-select:none;-webkit-touch-callout:none;animation:none}
+.intro-screen .panel-body{display:flex;flex:1;min-height:0;padding:0;overflow:hidden}
+@media(max-width:360px){.app-head{padding-inline:8px;gap:3px}.app-head .icon-button{width:34px}.md-table th,.md-table td{padding:6px}.model-bar button{padding-inline:2px}.trace-card summary{gap:4px}}

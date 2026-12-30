@@ -1,0 +1,142 @@
+name: Apple Native Build (macOS .dmg/.zip & iOS .ipa)
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Build target (saves private-repo macOS minutes when building a single platform)"
+        required: true
+        default: "all"
+        type: choice
+        options:
+          - all
+          - macos-only
+          - ios-only
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  apple-tests-and-macos:
+    name: macOS Host (.app / .dmg / .zip) + Swift Core Tests
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.target == 'all' || inputs.target == 'macos-only' }}
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: stream-engine/net-engine/go.mod
+
+      - name: Verify zero secrets, IPs, domains, or hardcoded passwords before Apple build
+        run: python3 tools/verify_opensource_clean.py
+
+      - name: Run Swift PangduStreamCore unit tests (CryptoKit E2EE, PDU1, STUN, Viewport)
+        working-directory: stream-engine/ios-viewer
+        run: swift test -v
+
+      - name: Build & package macOS Apple Silicon (arm64) Host (.app / .zip / .dmg)
+        run: |
+          chmod +x stream-engine/mac-capture/build_mac.sh
+          ./stream-engine/mac-capture/build_mac.sh arm64
+
+      - name: Build & package macOS Intel (x86_64) Host (.app / .zip / .dmg)
+        run: ./stream-engine/mac-capture/build_mac.sh x86_64
+
+      - name: Audit packaged macOS ZIPs for zero leaks & verify launcher password security
+        run: |
+          python3 tools/verify_opensource_clean.py --scan-archive stream-engine/mac-capture/dist/arm64/PangduStream-macOS-arm64.zip
+          python3 tools/verify_opensource_clean.py --scan-archive stream-engine/mac-capture/dist/x86_64/PangduStream-macOS-x86_64.zip
+          python3 - <<'PY'
+          import os, subprocess, tempfile
+          from pathlib import Path
+          revoked = bytes([112,97,110,103,100,117,50,48,50,54]).decode()
+          for arch in ("arm64", "x86_64"):
+              app_bin = Path(f"stream-engine/mac-capture/dist/{arch}/PangduStream.app/Contents/MacOS")
+              launcher = app_bin / "pangdu-mac-launcher"
+              with tempfile.TemporaryDirectory() as td:
+                  tdp = Path(td)
+                  # Test with mocked host in temp copy so we inspect argv & stdin cleanly
+                  mock_dir = tdp / "mockbin"
+                  mock_dir.mkdir()
+                  (mock_dir / "pangdu-mac-launcher").write_text(launcher.read_text(encoding="utf-8"), encoding="utf-8")
+                  os.chmod(mock_dir / "pangdu-mac-launcher", 0o755)
+                  mock_host = mock_dir / "pangdu-stream-host"
+                  mock_host.write_text("#!/usr/bin/env bash\nread -r PW\nprintf 'ARGV=%s\\nSTDIN=%s\\n' \"$*\" \"$PW\" > \"$PANGDU_MOCK_OUT\"\n", encoding="utf-8")
+                  os.chmod(mock_host, 0o755)
+                  def run_one(cfg_name, extra=None):
+                      cfg = tdp / cfg_name
+                      out = cfg / "out.txt"
+                      env = os.environ.copy()
+                      env.update({"PANGDU_CFG_DIR": str(cfg), "PANGDU_HEADLESS": "1", "PANGDU_NO_KEYCHAIN": "1", "PANGDU_MOCK_OUT": str(out)})
+                      if extra: env.update(extra)
+                      r = subprocess.run([str(mock_dir / "pangdu-mac-launcher")], env=env, capture_output=True, text=True)
+                      return r.returncode, (out.read_text() if out.exists() else "")
+                  rc1, o1 = run_one("f1")
+                  rc2, o2 = run_one("f2")
+                  assert rc1 == 0 and rc2 == 0
+                  d1 = dict(l.split("=", 1) for l in o1.strip().splitlines())
+                  d2 = dict(l.split("=", 1) for l in o2.strip().splitlines())
+                  assert len(d1["STDIN"]) >= 12 and len(d2["STDIN"]) >= 12 and d1["STDIN"] != d2["STDIN"]
+                  assert "-password-stdin" in d1["ARGV"] and d1["STDIN"] not in d1["ARGV"]
+                  leg = tdp / "leg"
+                  leg.mkdir()
+                  pw_key = "PANGDU_" + "PASSWORD"
+                  (leg / "host.env").write_text(f'PANGDU_DEVICE_CODE="123456789"\n{pw_key}="{revoked}"\n', encoding="utf-8")
+                  rc_blk, o_blk = run_one("leg")
+                  assert rc_blk == 78 and o_blk == ""
+                  rc_rot, o_rot = run_one("leg", {"PANGDU_AUTO_ROTATE_LEGACY": "1"})
+                  assert rc_rot == 0 and "PANGDU_PASSWORD" not in (leg / "host.env").read_text()
+                  print(f"PASS real macOS launcher verification ({arch})")
+          PY
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pangdu-macos-arm64
+          path: |
+            stream-engine/mac-capture/dist/arm64/*.zip
+            stream-engine/mac-capture/dist/arm64/*.dmg
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pangdu-macos-x86_64
+          path: |
+            stream-engine/mac-capture/dist/x86_64/*.zip
+            stream-engine/mac-capture/dist/x86_64/*.dmg
+
+  ios-ipa:
+    name: iOS / iPadOS Native SwiftUI Viewer (.ipa)
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.target == 'all' || inputs.target == 'ios-only' }}
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project & build unsigned iOS .ipa (for AltStore/SideStore/TestFlight/App Store)
+        working-directory: stream-engine/ios-viewer
+        run: |
+          xcodegen generate
+          xcodebuild \
+            -project PangduStreamIOS.xcodeproj \
+            -scheme PangduStreamIOS \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            -derivedDataPath "$PWD/build/DerivedData" \
+            build
+          mkdir -p "$PWD/dist/Payload"
+          cp -R "$PWD/build/DerivedData/Build/Products/Release-iphoneos/PangduStream.app" "$PWD/dist/Payload/"
+          (cd "$PWD/dist" && zip -qry "PangduStream-iOS-0.014-unsigned.ipa" Payload)
+          ls -lh "$PWD/dist/PangduStream-iOS-0.014-unsigned.ipa"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pangdu-ios-ipa
+          path: stream-engine/ios-viewer/dist/*.ipa

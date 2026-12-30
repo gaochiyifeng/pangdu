@@ -1,0 +1,117 @@
+name: Release Build (Open-Source Pure Framework)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  verify-clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python tools/verify_opensource_clean.py
+
+  stream-server-linux:
+    needs: verify-clean
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: stream-engine/net-engine/go.mod
+      - name: Build static Linux amd64 & arm64 pangdu-stream-server
+        working-directory: stream-engine/net-engine
+        run: |
+          mkdir -p dist
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o dist/pangdu-stream-server-linux-amd64 ./cmd/pangdu-stream-server
+          CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -trimpath -ldflags="-s -w" -o dist/pangdu-stream-server-linux-arm64 ./cmd/pangdu-stream-server
+          sha256sum dist/* > dist/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pangdu-stream-server-linux
+          path: stream-engine/net-engine/dist/*
+
+  android-apk:
+    needs: verify-clean
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Build R8 + Baseline Profile ARM64 open-source APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:assembleBetaRelease -Ppangdu.openSource=true -Ppangdu.releaseAbi=arm64-v8a -Ppangdu.slimApk=true --no-daemon
+      - name: Verify release APK has zero leaks
+        run: |
+          for apk in android/app/build/outputs/apk/betaRelease/*.apk; do
+            python tools/verify_opensource_clean.py --scan-archive "$apk"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pangdu-android-arm64-r8
+          path: android/app/build/outputs/apk/betaRelease/*.apk
+
+  windows-zip:
+    needs: verify-clean
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: stream-engine/net-engine/go.mod
+      - name: Configure MSVC x64 toolchain for DXGI+MF C++ capture engine
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+      - name: Build PangduStream native 60FPS host (Go) & capture (C++17) binaries
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path stream-engine/net-engine/bin | Out-Null
+          Push-Location stream-engine/net-engine
+          $env:CGO_ENABLED = "0"
+          $env:GOOS = "windows"
+          $env:GOARCH = "amd64"
+          go test ./cmd/pangdu-stream-host ./pkg/pds1 ./pkg/netutil
+          go build -trimpath -ldflags="-s -w" -o bin/pangdu-stream-host.exe ./cmd/pangdu-stream-host
+          Pop-Location
+          powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\stream-engine\win-capture\build.ps1
+      - name: Build & package complete 7-file Windows open-source ZIP
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path .ci-deps, dist | Out-Null
+          Invoke-WebRequest -Uri "https://www.nuget.org/api/v2/package/QRCoder/1.6.0" -OutFile ".ci-deps/qrcoder.nupkg"
+          Expand-Archive -Path ".ci-deps/qrcoder.nupkg" -DestinationPath ".ci-deps/qrcoder" -Force
+          Invoke-WebRequest -Uri "https://repo1.maven.org/maven2/com/google/zxing/core/3.5.3/core-3.5.3.jar" -OutFile ".ci-deps/core-3.5.3.jar"
+          powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\desktop-windows\build.ps1 `
+            -OpenSource -Package -Delivery "$PWD\dist" `
+            -QrLibrary "$PWD\.ci-deps\qrcoder\lib\net40\QRCoder.dll" `
+            -ZxingJar "$PWD\.ci-deps\core-3.5.3.jar" `
+            -StreamHostExe "$PWD\stream-engine\net-engine\bin\pangdu-stream-host.exe" `
+            -StreamCapExe "$PWD\stream-engine\win-capture\bin\pangdu-stream-cap.exe"
+          python tools/verify_opensource_clean.py --scan-archive dist/pangdu-link-v0.014-windows.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pangdu-windows-x64
+          path: dist/*

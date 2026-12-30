@@ -1,0 +1,11 @@
+FROM golang:1.26-alpine AS builder
+WORKDIR /src
+COPY . .
+RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/pangdu-stream-server ./cmd/pangdu-stream-server
+
+FROM alpine:3.21
+RUN apk add --no-cache ca-certificates
+COPY --from=builder /out/pangdu-stream-server /usr/local/bin/pangdu-stream-server
+USER 65534:65534
+EXPOSE 21126/tcp 21126/udp 21127/tcp 3478/udp
+ENTRYPOINT ["/usr/local/bin/pangdu-stream-server"]

@@ -1,0 +1,26 @@
+[Unit]
+Description=Pangdu feedback API
+After=network.target
+
+[Service]
+Type=simple
+User=pangdu-portal
+Group=pangdu-portal
+WorkingDirectory=/opt/pangdu-portal
+EnvironmentFile=/etc/pangdu-portal.env
+ExecStart=/opt/pangdu-portal/venv/bin/uvicorn portal_api:create_app --factory --host 127.0.0.1 --port 18765 --workers 1 --proxy-headers --forwarded-allow-ips 127.0.0.1 --no-access-log
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/pangdu-portal
+RestrictSUIDSGID=true
+LockPersonality=true
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

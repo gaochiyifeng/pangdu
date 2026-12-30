@@ -1,0 +1,21 @@
+{
+  "platform": "12306",
+  "package": "com.MobileTicket",
+  "open": {
+    "uri": "",
+    "fallback": "launch_and_search"
+  },
+  "steps": [
+    {"do": "wait_text", "any": ["车票预订", "查询车票"], "timeout_ms": 8000},
+    {"do": "tap_text", "text": "查询车票"},
+    {"do": "wait_text", "any": ["二等座", "一等座", "商务座", "硬卧"], "timeout_ms": 8000},
+    {
+      "do": "read",
+      "fields": {
+        "price": "item_price",
+        "seats": "texts_matching:(?:二等座|一等座|硬卧|硬座)\\s*(?:有|\\d+张|候补)"
+      }
+    }
+  ],
+  "stop_words": ["提交订单", "立即支付", "确认支付", "去支付"]
+}

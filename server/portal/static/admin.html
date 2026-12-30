@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>用户反馈 · 胖嘟管理工作台</title>
+  <link rel="icon" href="assets/pangdu-app.svg">
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="icons.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body class="pd-admin">
+  <a class="skip" href="#main">跳至主要内容</a>
+  <header class="workspace-header">
+    <div class="identity"><span class="brand-mark" aria-hidden="true"></span><strong>胖嘟</strong><span class="identity-rule"></span><span class="identity-label">管理工作台</span></div>
+    <div class="utility">
+      <span class="service-state" id="envBadge"><i></i><span id="envBadgeText">连接服务</span></span>
+      <button type="button" class="secondary-button" id="logoutBtn" hidden>退出登录</button>
+      <a href="index.html" title="返回官网" aria-label="返回官网"><span data-icon="arrow-up-right"></span><span class="utility-text">返回官网</span></a>
+    </div>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar">
+      <nav class="rail-nav" aria-label="管理导航">
+        <span class="rail-caption">运营</span>
+        <a href="#feedback" data-view="feedback"><span data-icon="inbox"></span>用户反馈</a>
+        <a href="#users" data-view="users"><span data-icon="users"></span>用户管理</a>
+        <a href="#stats" data-view="stats"><span data-icon="chart-no-axes-column"></span>数据总览</a>
+        <span class="rail-caption">发布</span>
+        <a href="#beta" data-view="beta"><span data-icon="sparkles"></span>内测下发</a>
+        <a href="#releases" data-view="releases"><span data-icon="download"></span>版本登记</a>
+        <a href="#announcements" data-view="announcements"><span data-icon="radio"></span>系统公告</a>
+        <span class="rail-caption">系统</span>
+        <a href="#audit" data-view="audit"><span data-icon="list-checks"></span>审计日志</a>
+        <a href="#settings" data-view="settings"><span data-icon="settings-2"></span>站点设置</a>
+      </nav>
+      <div class="sidebar-foot">
+        <a href="help.html" title="使用帮助"><span data-icon="circle-help"></span>使用帮助</a>
+        <div class="operator"><span class="operator-icon" data-icon="shield-check"></span><span><strong id="operatorName">管理员</strong><small id="operatorSub">等待验证</small></span></div>
+      </div>
+    </aside>
+    <main id="main" class="main-area" tabindex="-1">
+      <div class="view-heading"><div><h1 id="viewTitle">用户反馈</h1><p id="summary" aria-live="polite"></p></div><button id="refreshView" class="secondary-button" type="button" hidden><span data-icon="refresh-cw"></span>刷新</button></div>
+      <section class="collection" aria-labelledby="viewTitle">
+        <div class="tools" id="filterToolbar">
+          <div id="statusControls" class="status-controls">
+            <label class="status-label" for="statusFilter"><span data-icon="list-filter"></span>状态</label>
+            <select id="statusFilter" aria-label="按状态筛选"></select>
+          </div>
+          <div class="search" id="searchBox">
+            <span data-icon="search"></span><input id="searchInput" type="search" maxlength="100" autocomplete="off" placeholder="搜索编号或反馈内容" aria-label="搜索编号或反馈内容">
+          </div>
+        </div>
+        <div id="results"></div>
+        <div class="list-foot" id="listFoot" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+  <dialog id="drawer" class="drawer" aria-labelledby="drawerTitle">
+    <header class="drawer-top"><span id="drawerSection"></span><button type="button" class="icon-button" id="closeDrawer" aria-label="关闭详情" title="关闭详情"><span data-icon="x"></span></button></header>
+    <div id="detail"></div>
+  </dialog>
+  <dialog id="confirmation" class="confirm-dialog" aria-labelledby="confirmTitle">
+    <form id="confirmForm">
+      <span class="verify-icon" data-icon="shield-check"></span>
+      <h2 id="confirmTitle"></h2><p id="confirmText"></p>
+      <div id="codeArea" hidden><label for="stepCode">动态验证码</label><input id="stepCode" type="text" maxlength="6" pattern="[0-9]{6}" inputmode="numeric" autocomplete="one-time-code" aria-describedby="codeHint codeError"><small id="codeHint">输入管理员验证器中的 6 位动态验证码。</small></div>
+      <p id="codeError" role="alert"></p>
+      <div class="dialog-actions"><button id="cancelAction" class="secondary-button" type="button">取消</button><button class="primary-button" id="confirmAction" type="submit">确认</button></div>
+    </form>
+  </dialog>
+  <div id="notice" class="notice" role="status" aria-live="polite"></div>
+  <template id="loginTemplate">
+    <div class="admin-section admin-access">
+      <div class="access-intro">
+        <div class="access-orbit" aria-hidden="true"><i></i><i></i><img src="assets/pangdu-prism.svg" width="164" height="164" alt=""></div>
+        <strong id="accessPurpose"></strong><p id="accessSummary"></p>
+      </div>
+      <div class="access-forms">
+      <form id="adminLoginForm" class="admin-form">
+        <h2>管理账号登录</h2>
+        <p id="accessHint"></p>
+        <label>管理账号邮箱<input id="loginEmail" type="email" autocomplete="username" required></label>
+        <label>密码<input id="loginPassword" type="password" autocomplete="current-password" required></label>
+        <label id="loginTotpWrap" hidden>验证器动态码<input id="loginTotp" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code"></label>
+        <div id="challenge" hidden></div>
+        <button type="submit" class="primary-button">登录工作台</button>
+      </form>
+      <details><summary>使用管理令牌</summary>
+        <form id="bearerForm" class="admin-form"><label>管理访问令牌<input id="loginBearer" type="password" autocomplete="off" required></label><button type="submit" class="secondary-button">验证令牌</button></form>
+      </details>
+      <p id="loginError" class="form-status" role="status"></p>
+      </div>
+    </div>
+  </template>
+  <template id="betaTemplate">
+    <div class="beta-forms-grid">
+      <form id="betaPushForm" class="admin-form">
+        <h2>上传 / 登记内测版本（仅管理员）</h2>
+        <p class="form-status">固定规则：<strong>管理员账号永久默认自动获取全部最新内测版</strong>；普通用户不会自动收到，只能申请后由你逐个手动发送（已彻底关闭按范围群发）。</p>
+        <div class="form-row-2">
+          <label>目标平台
+            <select id="betaPlatform" required>
+              <option value="android">Android (.apk)</option>
+              <option value="windows">Windows (.zip)</option>
+              <option value="macos">macOS (.dmg / .zip)</option>
+              <option value="ios">iOS (.ipa)</option>
+            </select>
+          </label>
+          <label>供包方式
+            <select id="betaSourceType">
+              <option value="upload">直接上传安装包（鉴权下载，推荐）</option>
+              <option value="url">填写已有 HTTPS 直链 + SHA-256</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-row-2">
+          <label>版本号<input id="betaVersionName" type="text" placeholder="例如 0.014-b40" maxlength="64" required></label>
+          <label>构建号（整数）<input id="betaVersionCode" type="number" min="1" max="2100000000" placeholder="例如 40" required></label>
+        </div>
+        <label class="checkbox-inline"><input id="betaAdminOnly" type="checkbox"> 仅管理员自测（锁定不发给任何普通用户）</label>
+        <label id="betaTargetsWrap">初始指定用户邮箱（可留空，稍后在上方审批申请或右侧逐个发送）<textarea id="betaTargetUsers" rows="2" placeholder="可留空，或填 user1@example.com, user2@example.com"></textarea></label>
+        <label id="betaFileWrap">选择安装包文件（最大 200 MB）<input id="betaFile" type="file" accept=".apk,.zip,.dmg,.ipa,.exe,.pkg"></label>
+        <div id="betaUrlWrap" hidden>
+          <label>HTTPS 下载直链<input id="betaDownloadUrl" type="url" placeholder="https://..." maxlength="2048"></label>
+          <label>文件 SHA-256（64 位十六进制）<input id="betaSha256" type="text" maxlength="64" spellcheck="false"></label>
+          <label>文件大小（字节，可选）<input id="betaSizeBytes" type="number" min="0" value="0"></label>
+        </div>
+        <label>更新说明<textarea id="betaNotes" rows="3" maxlength="4000" placeholder="本次内测更新内容与验证重点…"></textarea></label>
+        <label class="checkbox-inline"><input id="betaForced" type="checkbox"> 客户端醒目弹窗提醒升级</label>
+        <button type="submit" class="primary-button">上架内测版本</button>
+      </form>
+      <form id="betaSendForm" class="admin-form">
+        <h2>逐个定向发送内测版给指定用户</h2>
+        <p class="form-status">仅向指定的已注册账号开放下载；未获你发送的普通账号无法看到或下载任何内测包。</p>
+        <label>选择内测版本<select id="sendReleaseSelect" required></select></label>
+        <label>目标用户邮箱或 ID<input id="sendTargetUser" type="text" placeholder="tester@example.com" required></label>
+        <label>附言（选填）<input id="sendNote" type="text" maxlength="200" placeholder="例如 请帮忙重点测 60FPS 直连"></label>
+        <button type="submit" class="primary-button">立即发送给该用户</button>
+      </form>
+      <form id="betaCreateUserForm" class="admin-form">
+        <h2>直接创建普通测试账号</h2>
+        <p class="form-status">无需配置发信邮箱，管理员可直接开通普通账号，再用左侧表单把指定内测包发给对方。</p>
+        <label>用户邮箱<input id="newUserEmail" type="email" placeholder="tester@example.com" required></label>
+        <label>初始密码（至少 8 位含字母和数字）<input id="newUserPwd" type="password" minlength="8" required></label>
+        <label>昵称（可选）<input id="newUserNick" type="text" maxlength="64" placeholder="例如 内测员A"></label>
+        <button type="submit" class="secondary-button">创建账号</button>
+      </form>
+    </div>
+  </template>
+  <template id="releaseTemplate">
+    <form id="releaseForm" class="admin-form">
+      <h2>登记版本资料</h2>
+      <label>版本号<input id="relVersion" type="text" maxlength="64" required></label>
+      <label>渠道<input id="relChannel" type="text" value="stable" maxlength="48" required></label>
+      <label>APK 的 SHA-256<input id="relSha" type="text" minlength="64" maxlength="64" pattern="[0-9a-fA-F]{64}" spellcheck="false" required></label>
+      <label>更新说明<textarea id="relNotes" rows="2" maxlength="2000"></textarea></label>
+      <button type="submit" class="primary-button">登记版本</button>
+    </form>
+  </template>
+  <template id="announcementTemplate">
+    <form id="annForm" class="admin-form">
+      <h2>编写公告草稿</h2>
+      <label>标题<input id="annTitle" maxlength="150" required></label>
+      <label>正文<textarea id="annBody" rows="3" maxlength="3000" required></textarea></label>
+      <button type="submit" class="primary-button">保存草稿</button>
+    </form>
+  </template>
+</body>
+</html>

@@ -1,0 +1,128 @@
+# Pangdu Self-Hosted Server Stack — 100% Clean-Room Zero-AGPL Edition
+# Default (`docker compose up -d`):
+#   - pangdu-stream-server: Pure Go stdlib single-binary signaling (TCP 21126), STUN & PDUR UDP relay (UDP 21126/21129), & TCP blind E2EE relay (TCP 21127)
+#   - pangdu-relay: Blind zero-knowledge E2EE AI/terminal control tunnel WebSocket relay
+#   - caddy: Automatic HTTPS reverse proxy
+# Optional profiles:
+#   docker compose --profile headscale up -d   # Self-hosted Tailscale/Headscale control plane + domestic DERP
+#   docker compose --profile portal up -d      # Optional public download/help portal (admin UI hidden off by default)
+
+services:
+  pangdu-stream-server:
+    build:
+      context: ./pangdu-stream-server
+      dockerfile: ../Dockerfile.stream
+    image: pangdu/stream-server:local
+    container_name: pangdu-stream-server
+    environment:
+      - PANGDU_RELAY_REQUIRE_AUTH=${PANGDU_RELAY_REQUIRE_AUTH:-0}
+      - PANGDU_RELAY_TICKET_SECRET=${PANGDU_RELAY_TICKET_SECRET:-}
+    command:
+      - "-signal-addr=:21126"
+      - "-stun-addr=:21126"
+      - "-stun-alt-addr=:21129"
+      - "-relay-addr=:21127"
+      - "-relay-public-host=${PUBLIC_HOST:?Set PUBLIC_HOST in .env}"
+      - "-max-conns-per-ip=32"
+      - "-max-signal-per-min=120"
+      - "-max-hosts-per-user=12"
+      - "-max-relays-per-user=8"
+    ports:
+      - "${STREAM_SIGNAL_PORT:-21126}:21126/tcp"
+      - "${STREAM_SIGNAL_PORT:-21126}:21126/udp"
+      - "${STREAM_UDP_RELAY_PORT:-21129}:21129/udp"
+      - "${STREAM_RELAY_PORT:-21127}:21127/tcp"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  pangdu-relay:
+    build:
+      context: ./pangdu_relay
+      dockerfile: ../Dockerfile.relay
+    image: pangdu/relay:local
+    container_name: pangdu-relay
+    environment:
+      - PANGDU_RELAY_HOST=0.0.0.0
+      - PANGDU_RELAY_PORT=8787
+      - PANGDU_RELAY_PUBLIC_PATH=/pangdu-relay
+      - PANGDU_RELAY_REQUIRE_AUTH=${PANGDU_RELAY_REQUIRE_AUTH:-0}
+      - PANGDU_RELAY_TICKET_SECRET=${PANGDU_RELAY_TICKET_SECRET:-}
+    expose:
+      - "8787"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: pangdu-caddy
+    depends_on:
+      - pangdu-relay
+    ports:
+      - "80:80/tcp"
+      - "443:443/tcp"
+      - "443:443/udp"
+    environment:
+      - PUBLIC_DOMAIN=${PUBLIC_DOMAIN:-:80}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./data/caddy_data:/data
+      - ./data/caddy_config:/config
+    restart: unless-stopped
+
+  headscale:
+    profiles: ["headscale"]
+    image: headscale/headscale:0.25.1
+    container_name: pangdu-headscale
+    command: serve
+    volumes:
+      - ./headscale-config.yaml:/etc/headscale/config.yaml:ro
+      - ./data/headscale:/var/lib/headscale
+    ports:
+      - "127.0.0.1:8080:8080/tcp"
+      - "${HEADSCALE_STUN_PORT:-3479}:3478/udp"
+    restart: unless-stopped
+
+  pangdu-portal:
+    profiles: ["portal"]
+    build:
+      context: ./portal
+      dockerfile: ../Dockerfile.portal
+    image: pangdu/portal:local
+    container_name: pangdu-portal
+    environment:
+      - PANGDU_DATA_DIR=/var/lib/pangdu-portal
+      - PANGDU_ALLOWED_ORIGIN=https://${PUBLIC_DOMAIN:?Set PUBLIC_DOMAIN in .env}
+      - PANGDU_PORTAL_BASE_URL=https://${PUBLIC_DOMAIN}
+      - PANGDU_ADMIN_TOKEN=${PANGDU_ADMIN_TOKEN:?Generate via install.sh}
+      - PANGDU_RECEIPT_SECRET=${PANGDU_RECEIPT_SECRET:?Generate via install.sh}
+      - PANGDU_JWT_SECRET=${PANGDU_JWT_SECRET:?Generate via install.sh}
+      - PANGDU_RELAY_TICKET_SECRET=${PANGDU_RELAY_TICKET_SECRET:-}
+      - PANGDU_EMAIL_SUFFIX_WHITELIST=${PANGDU_EMAIL_SUFFIX_WHITELIST:-}
+      - PANGDU_EXPOSE_ADMIN_UI=0
+      - PANGDU_ALLOW_LEGACY_ADMIN_TOKEN=0
+      - PANGDU_ALLOW_NO_SMTP=${PANGDU_ALLOW_NO_SMTP:-0}
+      - PANGDU_MOCK_MAIL=${PANGDU_MOCK_MAIL:-0}
+      - PANGDU_SMTP_HOST=${PANGDU_SMTP_HOST:-}
+      - PANGDU_SMTP_PORT=${PANGDU_SMTP_PORT:-465}
+      - PANGDU_SMTP_USER=${PANGDU_SMTP_USER:-}
+      - PANGDU_SMTP_PASSWORD=${PANGDU_SMTP_PASSWORD:-}
+      - PANGDU_MAIL_FROM=${PANGDU_MAIL_FROM:-}
+    volumes:
+      - ./data/portal:/var/lib/pangdu-portal
+    ports:
+      - "127.0.0.1:8090:8090/tcp"
+    restart: unless-stopped
