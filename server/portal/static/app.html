@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f9f8ff">
+  <title>胖嘟 · 手机 App</title>
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="app.css">
+  <link rel="icon" href="assets/pangdu-app.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="models-ui.css">
+  <link rel="stylesheet" href="life-ui.css">
+  <link rel="stylesheet" href="persona-ui.css">
+  <link rel="stylesheet" href="chat-rich.css">
+  <link rel="stylesheet" href="intro-film.css">
+  <link rel="stylesheet" href="chat-home.css">
+  <link rel="stylesheet" href="chat-orbit.css">
+  <script src="icons.js" defer></script>
+  <script src="release-client.js" defer></script>
+  <script src="assets/markdown-it.min.js" defer></script>
+  <script src="pet-player.js" defer></script>
+  <script src="models-ui.js" defer></script>
+  <script src="life-ui.js" defer></script>
+  <script src="life-services.js" defer></script>
+  <script src="life-workspace.js" defer></script>
+  <script src="persona-ui.js" defer></script>
+  <script src="system-ui.js" defer></script>
+  <script src="chat-rich.js" defer></script>
+  <script src="intro-player.js" defer></script>
+  <script src="chat-home.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body class="app-preview">
+  <header class="preview-nav">
+    <a href="index.html" class="preview-brand"><span class="brand-mark" aria-hidden="true"></span>胖嘟</a>
+    <span class="preview-divider" aria-hidden="true"></span><span>手机 App</span>
+    <a class="preview-return" href="index.html"><i data-icon="arrow-left"></i>返回官网</a>
+  </header>
+  <main class="preview-stage">
+    <div class="phone-frame">
+      <div class="phone-screen" id="phone-screen">
+        <div class="chat-app" id="chat-app">
+          <header class="app-head">
+            <button type="button" class="icon-button" id="open-history" aria-label="会话与项目" title="会话与项目"><i data-icon="panel-left"></i></button>
+            <div class="thread-label"><div class="thread-project" id="thread-project"></div><h1 id="thread-title"></h1></div>
+            <button type="button" class="icon-button" data-a="start-chat" aria-label="新建对话" title="新建对话"><i data-icon="square-pen"></i></button>
+            <button type="button" class="icon-button" data-a="thread-menu" aria-label="当前对话选项" title="当前对话选项"><i data-icon="ellipsis"></i></button>
+            <button type="button" class="icon-button" id="open-personal" aria-label="我的胖嘟，打开右侧栏" title="我的胖嘟"><i data-icon="user"></i></button>
+          </header>
+          <section class="chat-feed" id="chat-feed" aria-label="聊天记录" tabindex="0"></section>
+          <button type="button" id="jump-latest" data-a="jump-latest" hidden><i data-icon="arrow-down"></i>最新消息</button>
+          <form class="compose" id="compose" autocomplete="off">
+            <div class="model-bar">
+              <button id="choose-provider" type="button" data-a="go" data-v="model-library" aria-label="选择厂家" title="选择厂家"><i data-icon="layers"></i><span id="provider-summary"></span><i data-icon="chevron-down"></i></button>
+              <button class="model-choice" id="choose-model" type="button" aria-label="选择型号">
+                <span id="model-summary"></span><i data-icon="chevron-down"></i>
+              </button>
+              <button class="effort-choice" id="choose-effort" type="button" aria-label="选择推理强度"><i data-icon="sliders-horizontal"></i><span id="effort-summary"></span><i data-icon="chevron-down"></i></button>
+            </div>
+            <div class="input-surface">
+              <div id="attachment-preview" hidden></div>
+              <label class="a11y" for="chat-input">消息</label>
+              <textarea id="chat-input" maxlength="2000" rows="1" placeholder="问问胖嘟，或交代一件事…"></textarea>
+              <div class="composer-actions">
+                <button class="icon-button" type="button" id="add-attachment" aria-label="添加附件" title="添加附件"><i data-icon="plus"></i></button>
+                <button class="icon-button" type="button" id="dictate" aria-label="语音转文字" title="语音转文字"><i data-icon="mic"></i></button>
+                <button class="icon-button" type="button" data-a="go" data-v="scenes" aria-label="生活场景" title="生活场景"><i data-icon="layout-grid"></i></button>
+                <button class="icon-button" type="button" data-a="chat-read-toggle" id="read-toggle" aria-label="自动朗读" title="自动朗读" aria-pressed="false"><i data-icon="volume-x"></i></button>
+                <button class="send-button" id="send" type="submit" aria-label="发送消息" title="发送消息"><i data-icon="arrow-up"></i></button>
+              </div>
+            </div>
+            <div id="composer-extra"></div>
+          </form>
+        </div>
+        <div id="screen-overlay" hidden></div>
+        <div class="phone-chin" aria-hidden="true"><span></span></div>
+        <div class="phone-toast" id="phone-toast" aria-live="polite" role="status"></div>
+        <noscript>请启用 JavaScript 以打开聊天、设备与生活工具。</noscript>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

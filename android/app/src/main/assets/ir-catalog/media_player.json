@@ -1,0 +1,80 @@
+[
+  {
+    "kind": "media_player",
+    "code": 1000,
+    "manufacturer": "Philips",
+    "models": "26PFL560H"
+  },
+  {
+    "kind": "media_player",
+    "code": 1001,
+    "manufacturer": "Philips",
+    "models": "42PFL3007H/60<br>37PF9641D/10"
+  },
+  {
+    "kind": "media_player",
+    "code": 1020,
+    "manufacturer": "Sony",
+    "models": "KDL-46HX800"
+  },
+  {
+    "kind": "media_player",
+    "code": 1040,
+    "manufacturer": "LG",
+    "models": "22MT47DC"
+  },
+  {
+    "kind": "media_player",
+    "code": 1041,
+    "manufacturer": "LG",
+    "models": "LH6235D"
+  },
+  {
+    "kind": "media_player",
+    "code": 1060,
+    "manufacturer": "Samsung",
+    "models": "UE40F6500<br>LE40D550<br>UE40H6400<br>UE40H7000SL"
+  },
+  {
+    "kind": "media_player",
+    "code": 1061,
+    "manufacturer": "Samsung",
+    "models": "UE40C6000<br>UE40D6500<br>UE32H5500<br>UE22D5000"
+  },
+  {
+    "kind": "media_player",
+    "code": 1100,
+    "manufacturer": "Toshiba",
+    "models": "42C3530D"
+  },
+  {
+    "kind": "media_player",
+    "code": 1180,
+    "manufacturer": "TCL",
+    "models": "55EP640"
+  },
+  {
+    "kind": "media_player",
+    "code": 1181,
+    "manufacturer": "TCL",
+    "models": "43S6500FS <br> 32A325"
+  },
+  {
+    "kind": "media_player",
+    "code": 1380,
+    "manufacturer": "Xiaomi",
+    "models": "MiBox<br>MItv"
+  },
+  {
+    "kind": "media_player",
+    "code": 1620,
+    "manufacturer": "Sharp",
+    "models": "LC-32LE700E<br>LC-32LE700S<br>LC-40LE700E<br>LC-40LE700S<br>LC-46LE700E<br>LC-46LE700S<br>LC-52LE700E<br>LC-52LE700S<br>LC-32LX700E<br>LC-40LX700E<br>LC-46LX700E<br>LC-32LU700E<br>LC-32LU700S<br>LC-40LU700E<br>LC-40LU700S<br>LC-46LU700E<br>LC-46LU700S<br>LC-32LE705E<br>LC-32LE705S<br>LC-40LE705E<br>LC-40LE705S<br>LC-46LE705E<br>LC-46LE705S<br>LC-52LE705E<br>LC-52LE705S<br>LC-32LX705E<br>LC-40LX705E<br>LC-46LX705E<br>LC-32LU705E<br>LC-32LU705S<br>LC-40LU705E<br>LC-40LU705S<br>LC-46LU705E<br>LC-46LU705S"
+  },
+  {
+    "kind": "media_player",
+    "code": 1640,
+    "manufacturer": "Sharp",
+    "models": "32LC818H"
+  }
+]

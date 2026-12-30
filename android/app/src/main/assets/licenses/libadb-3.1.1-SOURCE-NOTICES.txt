@@ -1,0 +1,94 @@
+FILE: libadb-android-c849886ebc6d48e7b46d967e78a6bb65c90c3b74/libadb/src/main/java/io/github/muntashirakon/adb/AbsAdbConnectionManager.java
+// SPDX-License-Identifier: GPL-3.0-or-later OR Apache-2.0
+
+------------------------------------------------------------
+
+FILE: libadb-android-c849886ebc6d48e7b46d967e78a6bb65c90c3b74/libadb/src/main/java/io/github/muntashirakon/adb/AdbAuthenticationFailedException.java
+// SPDX-License-Identifier: BSD-3-Clause AND (GPL-3.0-or-later OR Apache-2.0)
+// Copyright 2020 Sam Palmer
+
+------------------------------------------------------------
+
+FILE: libadb-android-c849886ebc6d48e7b46d967e78a6bb65c90c3b74/libadb/src/main/java/io/github/muntashirakon/adb/AdbConnection.java
+// SPDX-License-Identifier: BSD-3-Clause AND (GPL-3.0-or-later OR Apache-2.0)
+// Copyright 2013 Cameron Gutman
+
+------------------------------------------------------------
+
+FILE: libadb-android-c849886ebc6d48e7b46d967e78a6bb65c90c3b74/libadb/src/main/java/io/github/muntashirakon/adb/AdbInputStream.java
+// SPDX-License-Identifier: GPL-3.0-or-later OR Apache-2.0
+
+------------------------------------------------------------
+
+FILE: libadb-android-c849886ebc6d48e7b46d967e78a6bb65c90c3b74/libadb/src/main/java/io/github/muntashirakon/adb/AdbOutputStream.java
+// SPDX-License-Identifier: GPL-3.0-or-later OR Apache-2.0
+
+------------------------------------------------------------
+
+FILE: libadb-android-c849886ebc6d48e7b46d967e78a6bb65c90c3b74/libadb/src/main/java/io/github/muntashirakon/adb/AdbProtocol.java
+// SPDX-License-Identifier: BSD-3-Clause AND (GPL-3.0-or-later OR Apache-2.0)
+// Copyright 2013 Cameron Gutman
+
+------------------------------------------------------------
+
+FILE: libadb-android-c849886ebc6d48e7b46d967e78a6bb65c90c3b74/libadb/src/main/java/io/github/muntashirakon/adb/AdbStream.java
+// SPDX-License-Identifier: BSD-3-Clause AND (GPL-3.0-or-later OR Apache-2.0)
+// Copyright 2013 Cameron Gutman
+
+------------------------------------------------------------
+
+FILE: libadb-android-c849886ebc6d48e7b46d967e78a6bb65c90c3b74/libadb/src/main/java/io/github/muntashirakon/adb/AndroidPubkey.java
+// SPDX-License-Identifier: GPL-3.0-or-later OR Apache-2.0
+
+------------------------------------------------------------
+
+FILE: libadb-android-c849886ebc6d48e7b46d967e78a6bb65c90c3b74/libadb/src/main/java/io/github/muntashirakon/adb/ByteArrayNoThrowOutputStream.java
+// SPDX-License-Identifier: GPL-3.0-or-later OR Apache-2.0
+
+------------------------------------------------------------
+
+FILE: libadb-android-c849886ebc6d48e7b46d967e78a6bb65c90c3b74/libadb/src/main/java/io/github/muntashirakon/adb/KeyPair.java
+// SPDX-License-Identifier: GPL-3.0-or-later OR Apache-2.0
+
+------------------------------------------------------------
+
+FILE: libadb-android-c849886ebc6d48e7b46d967e78a6bb65c90c3b74/libadb/src/main/java/io/github/muntashirakon/adb/LocalServices.java
+// SPDX-License-Identifier: GPL-3.0-or-later OR Apache-2.0
+
+------------------------------------------------------------
+
+FILE: libadb-android-c849886ebc6d48e7b46d967e78a6bb65c90c3b74/libadb/src/main/java/io/github/muntashirakon/adb/PRNGFixes.java
+// SPDX-License-Identifier: MIT AND (GPL-3.0-or-later OR Apache-2.0)
+// Copyright 2013 Google Inc.
+
+------------------------------------------------------------
+
+FILE: libadb-android-c849886ebc6d48e7b46d967e78a6bb65c90c3b74/libadb/src/main/java/io/github/muntashirakon/adb/PairingAuthCtx.java
+// SPDX-License-Identifier: GPL-3.0-or-later OR Apache-2.0
+
+------------------------------------------------------------
+
+FILE: libadb-android-c849886ebc6d48e7b46d967e78a6bb65c90c3b74/libadb/src/main/java/io/github/muntashirakon/adb/PairingConnectionCtx.java
+// SPDX-License-Identifier: GPL-3.0-or-later OR Apache-2.0
+
+------------------------------------------------------------
+
+FILE: libadb-android-c849886ebc6d48e7b46d967e78a6bb65c90c3b74/libadb/src/main/java/io/github/muntashirakon/adb/SslUtils.java
+// SPDX-License-Identifier: GPL-3.0-or-later OR Apache-2.0
+
+------------------------------------------------------------
+
+FILE: libadb-android-c849886ebc6d48e7b46d967e78a6bb65c90c3b74/libadb/src/main/java/io/github/muntashirakon/adb/StringCompat.java
+// SPDX-License-Identifier: GPL-3.0-or-later OR Apache-2.0
+
+------------------------------------------------------------
+
+FILE: libadb-android-c849886ebc6d48e7b46d967e78a6bb65c90c3b74/libadb/src/main/java/io/github/muntashirakon/adb/android/AdbMdns.java
+// SPDX-License-Identifier: GPL-3.0-or-later OR Apache-2.0
+// Copyright 2020 南宫雪珊
+// Copyright 2022 Muntashir Al-Islam
+
+------------------------------------------------------------
+
+FILE: libadb-android-c849886ebc6d48e7b46d967e78a6bb65c90c3b74/libadb/src/main/java/io/github/muntashirakon/adb/android/AndroidUtils.java
+// SPDX-License-Identifier: GPL-3.0-or-later OR Apache-2.0

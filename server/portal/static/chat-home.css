@@ -1,0 +1,36 @@
+.chat-feed:has(.chat-welcome) { display:flex; align-items:safe center; justify-content:center; }
+.chat-welcome { width:100%; padding:0 2px 5px; text-align:center; }
+.home-habitat { --pet-x:0px; position:relative; height:clamp(138px,24dvh,200px); max-width:360px; margin:0 auto 17px; overflow:hidden; isolation:isolate; border-radius:32% 32% 18px 18px; }
+.home-habitat::before { content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse at 50% 78%,color-mix(in srgb,var(--plum) 12%,transparent),transparent 70%); }
+.home-pet-ground { position:absolute; left:14%; right:14%; bottom:8%; height:11%; border-radius:50%; background:radial-gradient(ellipse,color-mix(in srgb,var(--plum) 14%,transparent),transparent 72%); }
+.app-preview .home-pet-spot { position:absolute; bottom:8%; left:50%; width:clamp(92px,16dvh,144px); height:78%; transform:translateX(calc(-50% + var(--pet-x))); transition:transform var(--move-time,1s) linear; -webkit-user-select:none; user-select:none; outline-offset:-9px; }
+.home-pet-body { display:block; width:100%; height:100%; transform-origin:center bottom; }
+.app-preview .home-habitat[data-role=dog] .home-pet-spot { width:100%; height:100%; inset:0; transform:none; transition:none; }
+.home-pet-spot pangdu-pet { display:block; width:100%; height:100%; transform:scale(var(--pet-scale,1)); transform-origin:center 80%; }
+.p-floating pangdu-pet,.p-stage pangdu-pet,.pd-film-performer pangdu-pet { display:block; width:100%; height:100%; pointer-events:none; }
+pangdu-pet > .pet-cover { width:100%; height:100%; display:block; object-fit:contain; }
+pangdu-pet:defined > .pet-cover { display:none; }
+.p-stage[data-p-stage=dog]:not(.p-wallpaper) .p-actor-hit { width:min(80%,calc(var(--p-size)*1.9)); height:min(90%,var(--p-size)); }
+.pd-film[data-role=dog] .pd-film-set { opacity:1; animation:none; }
+.pd-film[data-role=dog] .pd-film-performer { width:90%; height:44%; animation:none; }
+.pd-film[data-role=dog] .pd-film-performer::before { content:none; }
+.pd-film[data-role=dog] .pd-film-brand { transform:translateY(26%); animation:none; }
+.home-pet-body img { display:block; width:100%; height:100%; object-fit:contain; transform-origin:center bottom; transform:scale(var(--pet-scale,1)); pointer-events:none; }
+.home-habitat[data-motion=jump] .home-pet-body { animation:home-pet-hop .66s cubic-bezier(.33,0,.37,1); }
+.home-habitat[data-motion=sniff] .home-pet-body { animation:home-pet-nose 1s ease-in-out; }
+@keyframes home-pet-hop { 0%,100%{transform:translateY(0)} 18%{transform:translateY(2px) rotate(-3deg)} 52%{transform:translateY(-20px) rotate(3deg)} 82%{transform:translateY(1px)} }
+@keyframes home-pet-nose { 45%{transform:rotate(4deg)} 76%{transform:rotate(1deg)} }
+.app-preview .home-pet-options,.app-preview .home-pet-motion { position:absolute; z-index:2; bottom:3%; color:var(--muted); height:32px; display:flex; gap:5px; align-items:center; justify-content:center; border-radius:16px; }
+.app-preview .home-pet-options { left:0; padding:0 8px; font-size:11px; letter-spacing:.03em; }
+.app-preview .home-pet-motion { right:0; width:32px; }
+.home-greeting h2 { margin:0; color:var(--ink); font-size:clamp(21px,3.2vh,27px); font-weight:660; line-height:1.35; }
+.home-greeting p { margin:6px 0 14px; color:var(--muted); font-size:13px; line-height:1.55; }
+.home-actions { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px; }
+.app-preview .home-actions button { display:inline-flex; align-items:center; gap:7px; justify-content:center; min-height:37px; padding:0 13px; border:1px solid var(--line); border-radius:30px; font-size:12px; font-weight:600; }
+.app-preview .home-actions .home-model { border-color:transparent; background:var(--plum); color:#fff; }
+.device-feature { padding:22px 8px; }
+.device-feature>svg { color:var(--plum); }
+.device-feature h3 { font-size:20px; margin:14px 0 7px; }
+.device-feature p { color:var(--muted); line-height:1.75; font-size:14px; }
+.device-feature a { display:inline-flex; align-items:center; gap:7px; color:var(--plum); margin-top:16px; font-weight:650; font-size:13px; }
+@media(max-height:620px) { .home-habitat { height:115px; margin-bottom:5px; } .home-greeting p { margin:3px 0 8px; } }

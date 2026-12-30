@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(git rev-parse --show-toplevel)"
+EXTRA_ARGS=()
+if [[ -n "${PANGDU_AUDIT_BLOCKLIST:-}" && -f "${PANGDU_AUDIT_BLOCKLIST}" ]]; then
+  EXTRA_ARGS=(--extra-blocklist "${PANGDU_AUDIT_BLOCKLIST}")
+elif [[ -f "${HOME}/.pangdu-update-keys/private-blocklist.txt" ]]; then
+  EXTRA_ARGS=(--extra-blocklist "${HOME}/.pangdu-update-keys/private-blocklist.txt")
+fi
+python3 "${ROOT}/tools/verify_opensource_clean.py" "${EXTRA_ARGS[@]}"

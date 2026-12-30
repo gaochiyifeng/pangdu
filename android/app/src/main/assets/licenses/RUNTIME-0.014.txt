@@ -1,0 +1,710 @@
+Android 依赖与归属
+
+根据 v0.014 内测版 debugRuntimeClasspath 整理，包含版本清单及 Android、JVM 变体。
+许可名称来自本地 POM 或随附上游文件。原文保留各自版权和条款，内容相同的文本按摘要合并。
+Google SDK 与 ML Kit 的使用条件按对应条款另行核对。此表仅记录当前材料，未确认正式版的使用授权。
+旧版 Mika 声明保留上游版本。当前工程的协程组件按本表所列的 1.10.2 记录。
+
+另含本地工程 mika-control-core 和 mika-control-android，来源与修改见 MIKA_CONTROL_SOURCES.md。
+
+androidx.activity:activity-compose:1.10.1
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt、RUNTIME-NOTICES-07.txt
+
+androidx.activity:activity-ktx:1.10.1
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt、RUNTIME-NOTICES-07.txt
+
+androidx.activity:activity:1.10.1
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt、RUNTIME-NOTICES-07.txt
+
+androidx.annotation:annotation-experimental:1.4.1
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.annotation:annotation-jvm:1.9.1
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt、RUNTIME-NOTICES-07.txt
+
+androidx.annotation:annotation:1.9.1
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.appcompat:appcompat-resources:1.6.1
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.appcompat:appcompat:1.6.1
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.arch.core:core-common:2.2.0
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.arch.core:core-runtime:2.2.0
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.autofill:autofill:1.0.0
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.collection:collection-jvm:1.4.4
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.collection:collection-ktx:1.4.4
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.collection:collection:1.4.4
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.compose.animation:animation-android:1.7.8
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.compose.animation:animation-core-android:1.7.8
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.compose.animation:animation-core:1.7.8
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.compose.animation:animation:1.7.8
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.compose.foundation:foundation-android:1.7.8
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.compose.foundation:foundation-layout-android:1.7.8
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.compose.foundation:foundation-layout:1.7.8
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.compose.foundation:foundation:1.7.8
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.compose.material3:material3-android:1.3.1
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.compose.material3:material3:1.3.1
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.compose.material:material-android:1.7.8
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.compose.material:material-icons-core-android:1.7.8
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.compose.material:material-icons-core:1.7.8
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.compose.material:material-icons-extended-android:1.7.8
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.compose.material:material-icons-extended:1.7.8
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.compose.material:material-ripple-android:1.7.8
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.compose.material:material-ripple:1.7.8
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.compose.material:material:1.7.8
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.compose.runtime:runtime-android:1.7.8
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.compose.runtime:runtime-saveable-android:1.7.8
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.compose.runtime:runtime-saveable:1.7.8
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.compose.runtime:runtime:1.7.8
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.compose.ui:ui-android:1.7.8
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.compose.ui:ui-geometry-android:1.7.8
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.compose.ui:ui-geometry:1.7.8
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.compose.ui:ui-graphics-android:1.7.8
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.compose.ui:ui-graphics:1.7.8
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.compose.ui:ui-text-android:1.7.8
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.compose.ui:ui-text:1.7.8
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.compose.ui:ui-tooling-android:1.7.8
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.compose.ui:ui-tooling-data-android:1.7.8
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.compose.ui:ui-tooling-data:1.7.8
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.compose.ui:ui-tooling-preview-android:1.7.8
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.compose.ui:ui-tooling-preview:1.7.8
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.compose.ui:ui-tooling:1.7.8
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.compose.ui:ui-unit-android:1.7.8
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.compose.ui:ui-unit:1.7.8
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.compose.ui:ui-util-android:1.7.8
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.compose.ui:ui-util:1.7.8
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.compose.ui:ui:1.7.8
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.compose:compose-bom:2025.02.00
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.concurrent:concurrent-futures-ktx:1.1.0
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.concurrent:concurrent-futures:1.1.0
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.core:core-ktx:1.15.0
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt、RUNTIME-NOTICES-07.txt
+
+androidx.core:core-viewtree:1.0.0
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt、RUNTIME-NOTICES-07.txt
+
+androidx.core:core:1.15.0
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt、RUNTIME-NOTICES-07.txt
+
+androidx.cursoradapter:cursoradapter:1.0.0
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.customview:customview-poolingcontainer:1.0.0
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.customview:customview:1.0.0
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.documentfile:documentfile:1.0.1
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.drawerlayout:drawerlayout:1.0.0
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.emoji2:emoji2-views-helper:1.3.0
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.emoji2:emoji2:1.3.0
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.exifinterface:exifinterface:1.0.0
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.fragment:fragment:1.3.6
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.graphics:graphics-path:1.0.1
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.interpolator:interpolator:1.0.0
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.lifecycle:lifecycle-common-java8:2.8.7
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.lifecycle:lifecycle-common-jvm:2.8.7
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.lifecycle:lifecycle-common:2.8.7
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.lifecycle:lifecycle-livedata-core-ktx:2.8.7
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.lifecycle:lifecycle-livedata-core:2.8.7
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.lifecycle:lifecycle-livedata:2.8.7
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.lifecycle:lifecycle-process:2.8.7
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.lifecycle:lifecycle-runtime-android:2.8.7
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.lifecycle:lifecycle-runtime-compose-android:2.8.7
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.lifecycle:lifecycle-runtime-compose:2.8.7
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.lifecycle:lifecycle-runtime-ktx-android:2.8.7
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.lifecycle:lifecycle-runtime-ktx:2.8.7
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.lifecycle:lifecycle-runtime:2.8.7
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.lifecycle:lifecycle-service:2.8.7
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.lifecycle:lifecycle-viewmodel-android:2.8.7
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.lifecycle:lifecycle-viewmodel-compose-android:2.8.7
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.lifecycle:lifecycle-viewmodel-savedstate:2.8.7
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.lifecycle:lifecycle-viewmodel:2.8.7
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.loader:loader:1.0.0
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.profileinstaller:profileinstaller:1.4.0
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt、RUNTIME-NOTICES-07.txt
+
+androidx.resourceinspection:resourceinspection-annotation:1.0.1
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.room:room-common:2.6.1
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.room:room-ktx:2.6.1
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.room:room-runtime:2.6.1
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.savedstate:savedstate-ktx:1.2.1
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.savedstate:savedstate:1.2.1
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.sqlite:sqlite-framework:2.4.0
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.sqlite:sqlite:2.4.0
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.startup:startup-runtime:1.1.1
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.tracing:tracing-ktx:1.2.0
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.tracing:tracing:1.2.0
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.vectordrawable:vectordrawable-animated:1.1.0
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.vectordrawable:vectordrawable:1.1.0
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.versionedparcelable:versionedparcelable:1.1.1
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.viewpager:viewpager:1.0.0
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+androidx.work:work-runtime-ktx:2.10.0
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt、RUNTIME-NOTICES-07.txt
+
+androidx.work:work-runtime:2.10.0
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt、RUNTIME-NOTICES-07.txt
+
+com.alphacephei:vosk-android:0.3.75
+  The Apache License, Version 2.0
+  Apache-2.0.txt
+
+com.atlassian.commonmark:commonmark:0.13.0
+  BSD 2-Clause License
+  commonmark-java-0.13.0-LICENSE.txt、RUNTIME-NOTICES-05.txt
+
+com.github.MuntashirAkon.spake2-java:spake2-android:2.2.1
+  GNU Lesser General Public License v3.0
+  SPAKE2-LGPL-3.0.txt、GPL-3.0.txt、SPAKE2-RELINK.md
+
+com.github.MuntashirAkon:libadb-android:3.1.1
+  见 LibADB 的 COPYING 与多项许可
+  libadb-3.1.1-COPYING.txt、libadb-3.1.1-Apache-2.0.txt、libadb-3.1.1-BSD-3-Clause.txt、libadb-3.1.1-MIT.txt
+
+com.github.mwiede:jsch:0.2.26
+  Revised BSD / ISC
+  JSch-0.2.26-LICENSE.txt、JSch-0.2.26-LICENSE.JZlib.txt、JSch-0.2.26-LICENSE.jBCrypt.txt、RUNTIME-NOTICES-08.txt、RUNTIME-NOTICES-09.txt
+
+com.github.topjohnwu.libsu:core:6.0.0
+  Apache-2.0（随附上游许可）
+  libsu-6.0.0-LICENSE.txt
+
+com.github.topjohnwu.libsu:service:6.0.0
+  Apache-2.0（随附上游许可）
+  libsu-6.0.0-LICENSE.txt
+
+com.google.android.datatransport:transport-api:2.2.1
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+com.google.android.datatransport:transport-backend-cct:2.3.3
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+com.google.android.datatransport:transport-runtime:2.2.6
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt、RUNTIME-NOTICES-13.txt
+
+com.google.android.gms:play-services-base:18.5.0
+  Android Software Development Kit License
+  需核对上游条款 https://developer.android.com/studio/terms.html
+  RUNTIME-NOTICES-01.txt、RUNTIME-NOTICES-02.txt、RUNTIME-NOTICES-03.txt、RUNTIME-NOTICES-04.txt、RUNTIME-NOTICES-06.txt、RUNTIME-NOTICES-10.txt、RUNTIME-NOTICES-12.txt、RUNTIME-NOTICES-13.txt
+
+com.google.android.gms:play-services-basement:18.4.0
+  Android Software Development Kit License
+  需核对上游条款 https://developer.android.com/studio/terms.html
+  RUNTIME-NOTICES-01.txt、RUNTIME-NOTICES-02.txt、RUNTIME-NOTICES-03.txt、RUNTIME-NOTICES-04.txt、RUNTIME-NOTICES-06.txt、RUNTIME-NOTICES-10.txt、RUNTIME-NOTICES-12.txt、RUNTIME-NOTICES-13.txt
+
+com.google.android.gms:play-services-mlkit-text-recognition-chinese:16.0.1
+  ML Kit Terms of Service
+  需核对上游条款 https://developers.google.com/ml-kit/terms
+  RUNTIME-NOTICES-01.txt、RUNTIME-NOTICES-02.txt、RUNTIME-NOTICES-03.txt、RUNTIME-NOTICES-04.txt、RUNTIME-NOTICES-05.txt、RUNTIME-NOTICES-06.txt、RUNTIME-NOTICES-07.txt、RUNTIME-NOTICES-08.txt、RUNTIME-NOTICES-10.txt、RUNTIME-NOTICES-11.txt、RUNTIME-NOTICES-12.txt、RUNTIME-NOTICES-13.txt
+
+com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.0
+  ML Kit Terms of Service
+  需核对上游条款 https://developers.google.com/ml-kit/terms
+  RUNTIME-NOTICES-01.txt、RUNTIME-NOTICES-02.txt、RUNTIME-NOTICES-03.txt、RUNTIME-NOTICES-04.txt、RUNTIME-NOTICES-05.txt、RUNTIME-NOTICES-06.txt、RUNTIME-NOTICES-07.txt、RUNTIME-NOTICES-08.txt、RUNTIME-NOTICES-10.txt、RUNTIME-NOTICES-11.txt、RUNTIME-NOTICES-12.txt、RUNTIME-NOTICES-13.txt
+
+com.google.android.gms:play-services-mlkit-text-recognition:19.0.1
+  ML Kit Terms of Service
+  需核对上游条款 https://developers.google.com/ml-kit/terms
+  RUNTIME-NOTICES-01.txt、RUNTIME-NOTICES-02.txt、RUNTIME-NOTICES-03.txt、RUNTIME-NOTICES-04.txt、RUNTIME-NOTICES-05.txt、RUNTIME-NOTICES-06.txt、RUNTIME-NOTICES-07.txt、RUNTIME-NOTICES-08.txt、RUNTIME-NOTICES-10.txt、RUNTIME-NOTICES-11.txt、RUNTIME-NOTICES-12.txt、RUNTIME-NOTICES-13.txt
+
+com.google.android.gms:play-services-tasks:18.2.0
+  Android Software Development Kit License
+  需核对上游条款 https://developer.android.com/studio/terms.html
+  RUNTIME-NOTICES-01.txt、RUNTIME-NOTICES-02.txt、RUNTIME-NOTICES-03.txt、RUNTIME-NOTICES-04.txt、RUNTIME-NOTICES-06.txt、RUNTIME-NOTICES-10.txt、RUNTIME-NOTICES-12.txt、RUNTIME-NOTICES-13.txt
+
+com.google.android.odml:image:1.0.0-beta1
+  Android Software Development Kit License
+  需核对上游条款 https://developer.android.com/studio/terms.html
+  RUNTIME-NOTICES-01.txt、RUNTIME-NOTICES-03.txt、RUNTIME-NOTICES-04.txt、RUNTIME-NOTICES-07.txt、RUNTIME-NOTICES-08.txt、RUNTIME-NOTICES-10.txt、RUNTIME-NOTICES-12.txt、RUNTIME-NOTICES-13.txt
+
+com.google.firebase:firebase-annotations:16.0.0
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+com.google.firebase:firebase-components:16.1.0
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+com.google.firebase:firebase-encoders-json:17.1.0
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+com.google.firebase:firebase-encoders:16.1.0
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+com.google.guava:listenablefuture:1.0
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+com.google.mlkit:common:18.11.0
+  ML Kit Terms of Service
+  需核对上游条款 https://developers.google.com/ml-kit/terms
+  RUNTIME-NOTICES-01.txt、RUNTIME-NOTICES-02.txt、RUNTIME-NOTICES-03.txt、RUNTIME-NOTICES-04.txt、RUNTIME-NOTICES-05.txt、RUNTIME-NOTICES-06.txt、RUNTIME-NOTICES-07.txt、RUNTIME-NOTICES-08.txt、RUNTIME-NOTICES-10.txt、RUNTIME-NOTICES-11.txt、RUNTIME-NOTICES-12.txt、RUNTIME-NOTICES-13.txt
+
+com.google.mlkit:text-recognition-bundled-common:17.0.0
+  ML Kit Terms of Service
+  需核对上游条款 https://developers.google.com/ml-kit/terms
+  RUNTIME-NOTICES-01.txt、RUNTIME-NOTICES-02.txt、RUNTIME-NOTICES-03.txt、RUNTIME-NOTICES-04.txt、RUNTIME-NOTICES-05.txt、RUNTIME-NOTICES-06.txt、RUNTIME-NOTICES-07.txt、RUNTIME-NOTICES-08.txt、RUNTIME-NOTICES-09.txt、RUNTIME-NOTICES-10.txt、RUNTIME-NOTICES-11.txt、RUNTIME-NOTICES-12.txt、RUNTIME-NOTICES-13.txt
+
+com.google.mlkit:text-recognition-chinese:16.0.1
+  ML Kit Terms of Service
+  需核对上游条款 https://developers.google.com/ml-kit/terms
+  RUNTIME-NOTICES-01.txt、RUNTIME-NOTICES-02.txt、RUNTIME-NOTICES-03.txt、RUNTIME-NOTICES-04.txt、RUNTIME-NOTICES-05.txt、RUNTIME-NOTICES-06.txt、RUNTIME-NOTICES-07.txt、RUNTIME-NOTICES-08.txt、RUNTIME-NOTICES-09.txt、RUNTIME-NOTICES-10.txt、RUNTIME-NOTICES-11.txt、RUNTIME-NOTICES-12.txt、RUNTIME-NOTICES-13.txt
+
+com.google.mlkit:text-recognition:16.0.1
+  ML Kit Terms of Service
+  需核对上游条款 https://developers.google.com/ml-kit/terms
+  RUNTIME-NOTICES-01.txt、RUNTIME-NOTICES-02.txt、RUNTIME-NOTICES-03.txt、RUNTIME-NOTICES-04.txt、RUNTIME-NOTICES-05.txt、RUNTIME-NOTICES-06.txt、RUNTIME-NOTICES-07.txt、RUNTIME-NOTICES-08.txt、RUNTIME-NOTICES-09.txt、RUNTIME-NOTICES-10.txt、RUNTIME-NOTICES-11.txt、RUNTIME-NOTICES-12.txt、RUNTIME-NOTICES-13.txt
+
+com.google.mlkit:vision-common:17.3.0
+  ML Kit Terms of Service
+  需核对上游条款 https://developers.google.com/ml-kit/terms
+  RUNTIME-NOTICES-01.txt、RUNTIME-NOTICES-03.txt、RUNTIME-NOTICES-04.txt、RUNTIME-NOTICES-05.txt、RUNTIME-NOTICES-07.txt、RUNTIME-NOTICES-08.txt、RUNTIME-NOTICES-10.txt、RUNTIME-NOTICES-12.txt、RUNTIME-NOTICES-13.txt
+
+com.google.mlkit:vision-interfaces:16.3.0
+  ML Kit Terms of Service
+  需核对上游条款 https://developers.google.com/ml-kit/terms
+  RUNTIME-NOTICES-01.txt、RUNTIME-NOTICES-02.txt、RUNTIME-NOTICES-03.txt、RUNTIME-NOTICES-04.txt、RUNTIME-NOTICES-06.txt、RUNTIME-NOTICES-07.txt、RUNTIME-NOTICES-08.txt、RUNTIME-NOTICES-10.txt、RUNTIME-NOTICES-12.txt、RUNTIME-NOTICES-13.txt
+
+com.google.protobuf:protobuf-javalite:4.36.2
+  BSD-3-Clause
+  MIKA_CONTROL_UPSTREAM_NOTICES.md
+
+com.google.zxing:core:3.5.3
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+com.squareup.okhttp3:okhttp:4.12.0
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt、RUNTIME-NOTICES-08.txt
+
+com.squareup.okio:okio-jvm:3.6.0
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+com.squareup.okio:okio:3.6.0
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+commons-codec:commons-codec:1.19.0
+  Apache-2.0
+  Apache-2.0.txt、RUNTIME-NOTICES-09.txt、RUNTIME-NOTICES-10.txt
+
+commons-io:commons-io:2.20.0
+  Apache-2.0
+  Apache-2.0.txt、RUNTIME-NOTICES-10.txt、RUNTIME-NOTICES-11.txt
+
+dev.rikka.shizuku:aidl:13.1.5
+  MIT License
+  Shizuku-API-13.1.5-LICENSE.txt
+
+dev.rikka.shizuku:api:13.1.5
+  MIT License
+  Shizuku-API-13.1.5-LICENSE.txt
+
+dev.rikka.shizuku:provider:13.1.5
+  MIT License
+  Shizuku-API-13.1.5-LICENSE.txt
+
+dev.rikka.shizuku:shared:13.1.5
+  MIT License
+  Shizuku-API-13.1.5-LICENSE.txt
+
+io.noties.markwon:core:4.6.2
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+javax.inject:javax.inject:1
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+net.java.dev.jna:jna:5.18.1
+  Apache-2.0（本项目选择）
+  Apache-2.0.txt、RUNTIME-NOTICES-01.txt、RUNTIME-NOTICES-13.txt
+
+org.apache.commons:commons-compress:1.28.0
+  Apache-2.0
+  Apache-2.0.txt、RUNTIME-NOTICES-01.txt、RUNTIME-NOTICES-06.txt
+
+org.apache.commons:commons-lang3:3.18.0
+  Apache-2.0
+  Apache-2.0.txt、RUNTIME-NOTICES-07.txt、RUNTIME-NOTICES-09.txt
+
+org.bouncycastle:bcpkix-jdk15to18:1.81
+  Bouncy Castle Licence
+  BouncyCastle-1.81-LICENSE.html
+
+org.bouncycastle:bcprov-jdk15to18:1.81
+  Bouncy Castle Licence
+  BouncyCastle-1.81-LICENSE.html
+
+org.bouncycastle:bcutil-jdk15to18:1.81
+  Bouncy Castle Licence
+  BouncyCastle-1.81-LICENSE.html
+
+org.conscrypt:conscrypt-android:2.5.3
+  Apache 2
+  Conscrypt-2.5.3-LICENSE.txt、Conscrypt-2.5.3-NOTICE.txt、Apache-2.0.txt
+
+org.jetbrains.kotlin:kotlin-stdlib-common:2.1.20
+  The Apache License, Version 2.0
+  Apache-2.0.txt
+
+org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.10
+  The Apache License, Version 2.0
+  Apache-2.0.txt
+
+org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.10
+  The Apache License, Version 2.0
+  Apache-2.0.txt
+
+org.jetbrains.kotlin:kotlin-stdlib:2.1.20
+  The Apache License, Version 2.0
+  Apache-2.0.txt
+
+org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2
+  Apache-2.0
+  Apache-2.0.txt
+
+org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.10.2
+  Apache-2.0
+  Apache-2.0.txt
+
+org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.10.2
+  Apache-2.0
+  Apache-2.0.txt
+
+org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2
+  Apache-2.0
+  Apache-2.0.txt
+
+org.jetbrains.kotlinx:kotlinx-serialization-bom:1.7.3
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.7.3
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.7.3
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+
+org.jetbrains:annotations:23.0.0
+  The Apache Software License, Version 2.0
+  Apache-2.0.txt
+

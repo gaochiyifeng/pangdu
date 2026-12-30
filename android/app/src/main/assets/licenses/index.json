@@ -1,0 +1,229 @@
+[
+  {
+    "name": "胖嘟 (Pangdu) — 自主商业双许可（GPL-3.0 / 商业授权）",
+    "version": "v0.014 · 100% 自研 PangduStream v1（双向远控）",
+    "license": "GNU GPL-3.0 + 胖嘟商业双许可（闭源商用须获授权）",
+    "usage": "胖嘟全端跨设备 AI 工作台与 100% 自主研发 PangduStream v1 双向远控/打洞/中继引擎，版权所有 © 2026 胖嘟（Pangdu），零 AGPL 依赖；社区开源适用 GPL-3.0，企业闭源商用或 OEM 集成须向胖嘟获取商业授权，商标权益独家保留",
+    "files": [
+      "PANGDU-NOTICE.txt",
+      "PANGDU-GPL-3.0.txt",
+      "GPL-3.0.txt",
+      "THIRD_PARTY_NOTICES.md"
+    ]
+  },
+  {
+    "name": "Android Jetpack Compose & Material 3",
+    "version": "Compose BOM 2025.02.00",
+    "license": "Apache-2.0",
+    "usage": "基础 UI 渲染框架、动画和无障碍组件",
+    "files": [
+      "THIRD_PARTY_NOTICES.md"
+    ]
+  },
+  {
+    "name": "OkHttp & kotlinx-coroutines",
+    "version": "4.12.0 / 1.10.2",
+    "license": "Apache-2.0",
+    "usage": "基础 HTTP 网络客户端与 Kotlin 协程库",
+    "files": [
+      "THIRD_PARTY_NOTICES.md"
+    ]
+  },
+  {
+    "name": "Mika (可选安卓无 Root 执行运行时)",
+    "version": "v0.1.38 (5d3c7f9)",
+    "license": "Apache-2.0",
+    "usage": "编译期引用的可选安卓无 Root 后台执行运行时，依法保留来源与变更说明",
+    "files": [
+      "MIKA_CONTROL_LICENSE.txt",
+      "MIKA_CONTROL_NOTICE.txt",
+      "MIKA_CONTROL_SOURCES.md",
+      "MIKA_CONTROL_SOURCE.json",
+      "MIKA_CONTROL_UPSTREAM_NOTICES.md"
+    ]
+  },
+  {
+    "name": "SPAKE2 (无线调试配对协议库)",
+    "version": "2.2.1 (7615ddd)",
+    "license": "LGPL-3.0",
+    "usage": "可选无线调试配对依赖库，依法随附库源码与重链接说明",
+    "files": [
+      "SPAKE2-LGPL-3.0.txt",
+      "SPAKE2-RELINK.md",
+      "GPL-3.0.txt",
+      "SPAKE2-Android-SOURCE-NOTICES.txt",
+      "SPAKE2-C-SOURCE-NOTICES.txt"
+    ]
+  },
+  {
+    "name": "Vosk Offline Speech Recognition",
+    "version": "0.3.75",
+    "license": "Apache-2.0",
+    "usage": "可选本机离线语音唤醒与连续语音听写基础库",
+    "files": [
+      "THIRD_PARTY_NOTICES.md"
+    ]
+  },
+  {
+    "name": "Three.js",
+    "version": "r160",
+    "license": "MIT",
+    "usage": "可选自备 3D GLB 桌宠模型渲染库",
+    "files": [
+      "THIRD_PARTY_NOTICES.md",
+      "THREE-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "Shizuku API",
+    "version": "13.1.5",
+    "license": "MIT",
+    "usage": "可选连接由用户授权的 Shizuku 服务",
+    "files": [
+      "Shizuku-API-13.1.5-LICENSE.txt",
+      "ENHANCED-NOTICES.md"
+    ]
+  },
+  {
+    "name": "JSch (mwiede)",
+    "version": "0.2.26",
+    "license": "Revised BSD / ISC",
+    "usage": "可选由用户授权的 SSH 客户端基础库",
+    "files": [
+      "JSch-0.2.26-LICENSE.txt",
+      "JSch-0.2.26-LICENSE.JZlib.txt",
+      "JSch-0.2.26-LICENSE.jBCrypt.txt"
+    ]
+  },
+  {
+    "name": "libsu",
+    "version": "6.0.0",
+    "license": "Apache-2.0",
+    "usage": "可选的增强执行环境后端连接库",
+    "files": [
+      "libsu-6.0.0-LICENSE.txt",
+      "ENHANCED-SOURCE-MANIFEST.json"
+    ]
+  },
+  {
+    "name": "KangWang42/remote-ai",
+    "version": "354cfaae",
+    "license": "MIT",
+    "usage": "Windows 虚拟网卡过滤启发式规则参考与署名",
+    "files": [
+      "THIRD_PARTY_NOTICES.md"
+    ]
+  },
+  {
+    "name": "微信适配参考",
+    "version": "Mika / openclaw-weixin",
+    "license": "Apache-2.0 / MIT",
+    "usage": "可选微信消息通道适配与修改记录",
+    "files": [
+      "WEIXIN_SOURCES.md",
+      "WEIXIN_MIKA_APACHE_2_0.txt",
+      "WEIXIN_TENCENT_MIT.txt"
+    ]
+  },
+  {
+    "name": "Markwon / commonmark-java",
+    "version": "4.6.2 / 0.13.0",
+    "license": "Apache-2.0 / BSD-2-Clause",
+    "usage": "基础 Markdown 文本排版库",
+    "files": [
+      "MARKDOWN_NOTICES.md",
+      "Markwon-4.6.2-LICENSE.txt",
+      "commonmark-java-0.13.0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "ZXing Core",
+    "version": "3.5.3",
+    "license": "Apache-2.0",
+    "usage": "本机二维码矩阵绘制基础库",
+    "files": [
+      "Apache-2.0.txt",
+      "THIRD_PARTY_NOTICES.md"
+    ]
+  },
+  {
+    "name": "JNA / Vosk 中文模型",
+    "version": "5.18.1 / small-cn-0.22",
+    "license": "Apache-2.0",
+    "usage": "可选离线语音原生接口与模型",
+    "files": [
+      "Apache-2.0.txt",
+      "THIRD_PARTY_NOTICES.md"
+    ]
+  },
+  {
+    "name": "SmartIR / python-broadlink",
+    "version": "3dca407 / 协议参考",
+    "license": "MIT",
+    "usage": "可选家电红外码与协议参考",
+    "files": [
+      "SmartIR-LICENSE.txt",
+      "python-broadlink-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "model-price-repo",
+    "version": "2026-11-07",
+    "license": "MIT",
+    "usage": "公开模型参考价格快照",
+    "files": [
+      "model-price-repo-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "LibADB / DocumentFile",
+    "version": "3.1.1 / 1.0.1",
+    "license": "Apache-2.0 / BSD / MIT",
+    "usage": "可选增强执行与本机文件接口库",
+    "files": [
+      "ENHANCED-NOTICES.md",
+      "libadb-3.1.1-COPYING.txt",
+      "libadb-3.1.1-Apache-2.0.txt",
+      "libadb-3.1.1-BSD-3-Clause.txt",
+      "libadb-3.1.1-MIT.txt",
+      "libadb-3.1.1-SOURCE-NOTICES.txt",
+      "DocumentFile-1.0.1-SOURCE-NOTICES.txt"
+    ]
+  },
+  {
+    "name": "Conscrypt / Bouncy Castle",
+    "version": "2.5.3 / 1.81",
+    "license": "Apache-2.0 / MIT",
+    "usage": "基础 TLS 与密码学算法提供库",
+    "files": [
+      "Conscrypt-2.5.3-LICENSE.txt",
+      "Conscrypt-2.5.3-NOTICE.txt",
+      "Conscrypt-2.5.3-Netty-LICENSE.txt",
+      "Conscrypt-2.5.3-Harmony-LICENSE.txt",
+      "Conscrypt-BoringSSL-49f0329-LICENSE.txt",
+      "BouncyCastle-1.81-LICENSE.html"
+    ]
+  },
+  {
+    "name": "Android 编译期传递依赖清单",
+    "version": "0.014",
+    "license": "多项宽松许可",
+    "usage": "Gradle 构建期传递依赖版本、许可来源与原文汇总",
+    "files": [
+      "RUNTIME-0.014.txt",
+      "RUNTIME-NOTICES-01.txt",
+      "RUNTIME-NOTICES-02.txt",
+      "RUNTIME-NOTICES-03.txt",
+      "RUNTIME-NOTICES-04.txt",
+      "RUNTIME-NOTICES-05.txt",
+      "RUNTIME-NOTICES-06.txt",
+      "RUNTIME-NOTICES-07.txt",
+      "RUNTIME-NOTICES-08.txt",
+      "RUNTIME-NOTICES-09.txt",
+      "RUNTIME-NOTICES-10.txt",
+      "RUNTIME-NOTICES-11.txt",
+      "RUNTIME-NOTICES-12.txt",
+      "RUNTIME-NOTICES-13.txt"
+    ]
+  }
+]

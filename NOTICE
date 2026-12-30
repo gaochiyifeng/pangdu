@@ -1,0 +1,20 @@
+胖嘟 (Pangdu) — 100% 自主研发跨设备 AI 工作台 & 双向原生远程控制引擎
+Copyright (c) 2026 胖嘟 (Pangdu). All rights reserved.
+
+1. 自主著作权与双许可架构（GNU GPL-3.0 + 胖嘟商业双许可）
+本项目全部核心程序与引擎——包括但不限于：
+- PangduStream v1 (PDS1) 60FPS 远程桌面协议与完整引擎（手机控电脑）
+- PDSR1 端到端加密双向反控协议与引擎（电脑控手机，免 Root / 免插线）
+- Windows 原生 C++17 DXGI 抓屏 / Media Foundation 硬件 H.264 / WASAPI 音频 / Win32 键鼠引擎（win-capture）
+- Go 1.26 标准库端到端加密（X25519 + HKDF-SHA256 + AES-256-GCM）、IPv6 双向打洞、IPv4 反向交叉与多套接字生日悖论打洞、PDUR 无状态 UDP 盲转 + XOR-FEC 引擎及多节点注册守护（net-engine）
+- Android 原生 MediaCodec 60FPS 硬解视图、多模型 AI 对话、AI 工作台与多电脑 AI 总指挥
+- Windows / macOS / iOS 客户端及自建官网与管理员内测发放后台
+均为胖嘟（Pangdu）100% 独立自主研发，零 AGPL 依赖，版权人享有完整独立著作权与双许可权利：
+- 社区开源许可：采用 GNU General Public License v3.0 (GPL-3.0)，详见根目录 LICENSE；修改并分发软件须依法开源对应代码。
+- 商业授权许可：企业或个人如需闭源商用、定制 OEM/白标集成或商业发行，须向版权人胖嘟（Pangdu）获取正式书面商业授权；原作者永远不受 GPL-3.0 限制。
+
+2. 品牌、商标与专属美术素材独家保留
+开源许可仅授予源代码使用权，不授予“胖嘟 / Pangdu”品牌名称、官方 Logo、应用图标及专属角色立绘的商标使用权或官方背书权。任何第三方合规二次分发须更换独立的产品名称与图标，不得冒充胖嘟官方版本。
+
+3. 编译期基础开源运行库声明
+胖嘟本体及核心远控/AI 工作台均为自主研发；应用打包过程中依法引用的常规基础第三方运行库版权仍归各自原作者所有，完整清单与原文见 THIRD_PARTY_NOTICES.txt / THIRD_PARTY_NOTICES.md。

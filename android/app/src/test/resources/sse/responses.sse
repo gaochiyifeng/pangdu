@@ -1,0 +1,18 @@
+event: response.output_item.added
+data: {"type":"response.output_item.added","output_index":0,"item":{"id":"msg-1","type":"message","role":"assistant","content":[]}}
+
+event: response.output_text.delta
+data: {"type":"response.output_text.delta","output_index":0,"content_index":0,"delta":"找到结果"}
+
+event: response.output_item.added
+data: {"type":"response.output_item.added","output_index":1,"item":{"id":"fc-1","type":"function_call","call_id":"call-2","name":"read_screen","arguments":""}}
+
+event: response.function_call_arguments.delta
+data: {"type":"response.function_call_arguments.delta","output_index":1,"item_id":"fc-1","delta":"{"}
+
+event: response.function_call_arguments.delta
+data: {"type":"response.function_call_arguments.delta","output_index":1,"item_id":"fc-1","delta":"}"}
+
+event: response.completed
+data: {"type":"response.completed","response":{"id":"resp-1","model":"test-model","status":"completed","output":[{"id":"rs-1","type":"reasoning","encrypted_content":"encrypted-state","summary":[]},{"id":"msg-1","type":"message","role":"assistant","content":[{"type":"output_text","text":"找到结果"}]},{"id":"fc-1","type":"function_call","call_id":"call-2","name":"read_screen","arguments":"{}","status":"completed"}],"usage":{"input_tokens":20,"output_tokens":7,"total_tokens":27,"input_tokens_details":{"cached_tokens":3}}}}
+

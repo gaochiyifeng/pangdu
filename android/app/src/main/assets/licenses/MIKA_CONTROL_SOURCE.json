@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/wangzan101/Mika",
+  "commit": "5d3c7f9c0ce521812632674776b780a1b4bbf58a",
+  "release": "v0.1.38",
+  "license": "Apache-2.0; see MIKA_CONTROL_LICENSE.txt, MIKA_CONTROL_NOTICE.txt and MIKA_CONTROL_UPSTREAM_NOTICES.md in this directory",
+  "integrated_into": [
+    "mika-control-core/src/main",
+    "mika-control-android/src/main"
+  ],
+  "local_changes": [
+    "Only the upstream core files the app reaches are kept; unreached packages (remote, eval, oauth, mcp, web cdp and others) are not included.",
+    "mika-control-core/src/main/kotlin/com/wangzan101/mika/core/shell/RecoveryPermissions.kt: host accessibility component mapping.",
+    "mika-control-android: selected and adapted Android phone, display, shell, pairing, OCR and accessibility code; see MIKA_CONTROL_SOURCES.md."
+  ]
+}

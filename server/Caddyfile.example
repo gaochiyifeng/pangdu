@@ -1,0 +1,12 @@
+{$PUBLIC_DOMAIN} {
+    encode gzip
+
+    # Blind E2EE control tunnel WebSocket relay (zero plaintext inspection)
+    handle_path /pangdu-relay* {
+        reverse_proxy pangdu-relay:8787
+    }
+
+    handle /health {
+        respond "ok" 200
+    }
+}

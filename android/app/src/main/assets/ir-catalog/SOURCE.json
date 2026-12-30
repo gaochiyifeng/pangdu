@@ -1,0 +1,203 @@
+{
+  "repository": "https://github.com/smartHomeHub/SmartIR",
+  "commit": "3dca407e3c475b57c02c08b97ae521a4ef0bbf43",
+  "license": "MIT",
+  "description": "Unmodified Broadlink preset files; generated subset index. No waveform generation or hardware verification.",
+  "files": [
+    {
+      "path": "codes/climate/1020.json",
+      "sha256": "629fc429716e328bbc40c8afd95905975d80c1884e965434e2be46aa1ff2060d",
+      "sizeBytes": 77368
+    },
+    {
+      "path": "codes/climate/1021.json",
+      "sha256": "e1a672074b46a7195c2bd7295b56a75d9b74ae91b96869adc2c05b246f586bc0",
+      "sizeBytes": 77349
+    },
+    {
+      "path": "codes/climate/1061.json",
+      "sha256": "34af8a92d4f53a06e0c0cab895fe19783d7f22d835f6d3a042d88bdf380d488b",
+      "sizeBytes": 45105
+    },
+    {
+      "path": "codes/climate/1081.json",
+      "sha256": "64a567b68b4e88803957914b01cd2d3f26bcea0c90548479e855b2b3935a9e95",
+      "sizeBytes": 113809
+    },
+    {
+      "path": "codes/climate/1100.json",
+      "sha256": "10559ea8db43e8f38c473e24d55193d0fe03a64af99243fcce2b3da647d0c2fd",
+      "sizeBytes": 168718
+    },
+    {
+      "path": "codes/climate/1101.json",
+      "sha256": "3d7e3fdc0c79fd0ef063afe451795bf2a3de0c6499f770b092f02a74df2c8e30",
+      "sizeBytes": 434110
+    },
+    {
+      "path": "codes/climate/1120.json",
+      "sha256": "e5bf2500773f020e3e4cfba9f1c7b5f70bac5e57eb4b771c61c5c818369a01b2",
+      "sizeBytes": 148517
+    },
+    {
+      "path": "codes/climate/1121.json",
+      "sha256": "a5710e16398cf024ba2ad677849aa933bce136f8674fa14dc5e26947c5bb7256",
+      "sizeBytes": 522660
+    },
+    {
+      "path": "codes/climate/1180.json",
+      "sha256": "a977bfce808284e8a01cd6c2d06fd7376f4bc6c71663097a27c26b61ae7a15c0",
+      "sizeBytes": 80189
+    },
+    {
+      "path": "codes/climate/1181.json",
+      "sha256": "afad1ae014f47dd7c8ba76b2bf177db18723dfbfb8778d40630a5a6713ad1632",
+      "sizeBytes": 33557
+    },
+    {
+      "path": "codes/climate/1260.json",
+      "sha256": "30023deee94c701913844798707f6ba9faf9e40ce6a32cbbfab0d8ee65c7fc91",
+      "sizeBytes": 125310
+    },
+    {
+      "path": "codes/climate/1261.json",
+      "sha256": "e23ef767469bacb7d96fdfb139bee514547b8e40a5b12da0a2551c49417f5db9",
+      "sizeBytes": 187383
+    },
+    {
+      "path": "codes/climate/1300.json",
+      "sha256": "f7ac2ba77d0bea03f5c6d4c0615079d319c537a39b7f938d6210510d6dae0fee",
+      "sizeBytes": 95520
+    },
+    {
+      "path": "codes/climate/1320.json",
+      "sha256": "2bf50f204e36bd11db9948b37e2bc38eb50acab972d7878c5f46b8c97c703c89",
+      "sizeBytes": 102724
+    },
+    {
+      "path": "codes/climate/1321.json",
+      "sha256": "812a1609aadb2435d320373ae4ce8af64f54d4f4beda69cb21c51803ab07f498",
+      "sizeBytes": 60965
+    },
+    {
+      "path": "codes/climate/1380.json",
+      "sha256": "b565a03bf719def44bc268ccf9d0a413db7d633eef0f4f7a478fe59e1557f666",
+      "sizeBytes": 50035
+    },
+    {
+      "path": "codes/climate/1381.json",
+      "sha256": "b14a6062639d94ed6bffaf1e4b15265756beea4aa76208e2659320b8776df8d8",
+      "sizeBytes": 21553
+    },
+    {
+      "path": "codes/climate/1400.json",
+      "sha256": "934104959a4af97d1c05f8298f95991761e284dcf2ce82275dfe3468b2313217",
+      "sizeBytes": 160385
+    },
+    {
+      "path": "codes/climate/1401.json",
+      "sha256": "6c0a3b3debb50ba8cb1f6587c5955df964371a5a206531d5f63296edf545e8b2",
+      "sizeBytes": 107626
+    },
+    {
+      "path": "codes/climate/1520.json",
+      "sha256": "a71ba75c8b4e262d58a725a93cd0eefa7528ae7ea49e72fb5e3b13519e806d00",
+      "sizeBytes": 101516
+    },
+    {
+      "path": "codes/climate/1521.json",
+      "sha256": "ed9d16cb4dca64b7f4afb58a857e878d46bc97fbc6af7a3638711f2e2de90b83",
+      "sizeBytes": 52539
+    },
+    {
+      "path": "codes/climate/1900.json",
+      "sha256": "6720389fc25d817a63eee35c4e5eed3ad316d7ff35adbb26f39256b8ee0cdcd4",
+      "sizeBytes": 21942
+    },
+    {
+      "path": "codes/climate/1901.json",
+      "sha256": "2f57ac78fd5976006bd4c2258d73afadf187eda43fe0690b59e836c6f5c8c062",
+      "sizeBytes": 83020
+    },
+    {
+      "path": "codes/climate/1960.json",
+      "sha256": "3c927457d20abe25c008fd3c20c522906615f921603c4f2b656b93c0be4b86a0",
+      "sizeBytes": 37536
+    },
+    {
+      "path": "codes/climate/1961.json",
+      "sha256": "7e212cafeebfb02963e6a6704fa85bbbaf1a8cc4f24595a83c94735739e408a6",
+      "sizeBytes": 313428
+    },
+    {
+      "path": "codes/climate/2780.json",
+      "sha256": "ede4c7204bc421b9e72c5d0183d415d64ee472127f7b87e15380f1fe7cfb1ad8",
+      "sizeBytes": 163093
+    },
+    {
+      "path": "codes/media_player/1000.json",
+      "sha256": "d5e58d641468e68f5bb4b005b0dd70d6f87dd96112ed5e21dfd0c90202e8d516",
+      "sizeBytes": 1540
+    },
+    {
+      "path": "codes/media_player/1001.json",
+      "sha256": "77c7626b5e338ce68426d2f580aa143891218fcdea824d9c1aaeaf9a4042f0fd",
+      "sizeBytes": 2298
+    },
+    {
+      "path": "codes/media_player/1020.json",
+      "sha256": "a959a75b9fd82589977ebae44b3f26e3e38c06e0c52bb6aeedfce95c0d2015f7",
+      "sizeBytes": 9445
+    },
+    {
+      "path": "codes/media_player/1040.json",
+      "sha256": "006246317e4a93481abcae52f20ff055a2e1d4bf6d6eb624fcbd552be3c263a5",
+      "sizeBytes": 3218
+    },
+    {
+      "path": "codes/media_player/1041.json",
+      "sha256": "03fe5f9d36467950f442af091626ea3404c32bdd9e4d851b915e4e3da86c517d",
+      "sizeBytes": 2021
+    },
+    {
+      "path": "codes/media_player/1060.json",
+      "sha256": "75af826a58354a9cd33d6de6e9305386f7b6291abd64efb0577ec6daa8e183d2",
+      "sizeBytes": 3363
+    },
+    {
+      "path": "codes/media_player/1061.json",
+      "sha256": "86d7f78303ab413744d38324ab9effaf1f7d9a4e82c43d3eda4e3708b51422bf",
+      "sizeBytes": 4494
+    },
+    {
+      "path": "codes/media_player/1100.json",
+      "sha256": "75fa31778da7091d6bfe125c0dca74926b8815848a8367465ee94a3dd8b5495e",
+      "sizeBytes": 3239
+    },
+    {
+      "path": "codes/media_player/1180.json",
+      "sha256": "b949c2d2806a6b0636000f373d38cccba2e7dbac39d8f979d6940210695c8eec",
+      "sizeBytes": 1865
+    },
+    {
+      "path": "codes/media_player/1181.json",
+      "sha256": "9ec9ed1eaa9d9c579ac8c588282c8747fbe1939990e1ee0bcf621b183117fa96",
+      "sizeBytes": 2322
+    },
+    {
+      "path": "codes/media_player/1380.json",
+      "sha256": "74d6d9742352a140570616328145c2fe969984e3ea51d2ee14f5d81b4ee7b12e",
+      "sizeBytes": 1364
+    },
+    {
+      "path": "codes/media_player/1620.json",
+      "sha256": "9e8fac5a8f8b1d677daa9555d8635e99b8f0dff6df7791bc78ab7740b815b787",
+      "sizeBytes": 5863
+    },
+    {
+      "path": "codes/media_player/1640.json",
+      "sha256": "6ed7591c6bb8d939e9a93281e48868661deea743de047b0671e064d368e52f28",
+      "sizeBytes": 5854
+    }
+  ]
+}

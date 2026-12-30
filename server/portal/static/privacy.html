@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fbfaf6"><meta name="referrer" content="no-referrer">
+  <title>官网隐私说明 · 胖嘟</title>
+  <link rel="icon" href="assets/pangdu-app.svg"><link rel="stylesheet" href="shared.css"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="accounts.css">
+</head>
+<body class="public-site account-site" data-page="privacy">
+<a class="skip" href="#content">跳到主要内容</a>
+<header class="masthead"><div class="wrap mast-inner">
+  <a class="wordmark" href="index.html" aria-label="胖嘟首页"><span class="brand-mark" aria-hidden="true"></span><b>胖嘟</b><span class="latin-name" lang="en">Pangdu</span></a>
+  <nav class="account-nav" aria-label="官网导航"><a href="help.html">使用指南</a><a href="download.html" class="header-download">下载 Android 版</a></nav>
+</div></header>
+<main id="content" class="reading-main privacy-main">
+  <h1>官网隐私说明</h1><p class="lede">了解提交反馈、登录账号、设备发现与跨网直连适配时，哪些数据会被发送、保存，以及你可以怎样处理它们。</p>
+  <nav class="privacy-index" aria-label="按主题阅读"><a href="#feedback-data">反馈</a><a href="#accounts">账号</a><a href="#device">本地凭据与记录</a><a href="#computer">电脑连接与设备发现</a><a href="#vpn-bypass">VPN 适配与端侧能力</a><a href="#withdraw">查询与撤回</a></nav>
+  <section id="feedback-data"><h2>提交反馈时发送什么</h2><p>网页会发送反馈类型、正文、可选联系方式、网页平台标记和随机请求编号。App 还会附上使用版本，系统版本以提交界面的选择为准。</p><p>反馈表单不会自动读取模型密钥、密码、聊天记录、通讯录或截图。请在提交前去掉这些内容。</p></section>
+  <section id="accounts"><h2>注册与登录</h2><p>账号服务使用邮箱发送验证码和重置密码邮件，保存密码校验值和可选昵称。登录记录包含设备浏览器信息、IP 和登录时间，可以在<a href="account.html">我的账号</a>查看和撤销续期。已签发的短期令牌会在到期后失效，修改密码会使原有令牌立即失效。</p><p>管理员后台入口已与公网页面隔离，管理操作需独立鉴权并写入审计日志。</p></section>
+  <section id="device"><h2>本地凭据与浏览器记录</h2><p>Android 端登录令牌与手机被控密码使用 Android Keystore（AES-256-GCM）加密存储；Windows 端使用系统 DPAPI 加密存储；macOS 端使用系统钥匙串存储随机强密码。</p><p>网页编辑反馈时草稿保存在本机；选择“在这台设备保存最近一次查询凭证”后仅保留最近一份回执。登录后网页在当前浏览器维持会话，退出登录会清除本地登录凭证。服务器和反向代理日志可能记录请求时间、IP、路径和状态码。</p></section>
+  <section id="computer"><h2>电脑连接、同账号设备发现与加密中转</h2><p>胖嘟内置的<a href="help.html#desktop">桌面共享</a>、文件互传与终端优先在局域网或 IPv6 点对点直连，并全程使用端到端加密，官网与官方中转无法解密画面、键鼠指令、剪贴板或终端文字。</p><p>当你在桌面端和手机端登录同一胖嘟账号时，桌面端会定时向官网上报<strong>电脑名称、9 位设备码、局域网 IP、公网 IPv6、Mesh IP、直连端口、客户端版本及主机指纹摘要</strong>，用于在手机端自动发现你的在线电脑并辅助直连/打洞；<strong>绝不上报任何无人值守连接密码</strong>。退出登录即可停止上报。</p><p>电脑上的智能体可能调用其配置的模型服务。<a href="help.html#pc-task">从手机聊天发起任务</a>时，原聊天默认无法读取本次回复。允许分享后，相关文字可能随聊天发给所选模型服务商。</p></section>
+  <section id="vpn-bypass"><h2>VPN / 代理共存适配与端侧本地组件</h2><p>为避免开启系统代理或 VPN 虚拟网卡（如 Clash / Mihomo TUN 模式）后导致局域网失联、UDP 打洞失败或中转延迟异常，桌面端与手机端的部分连接（局域网直连、STUN/P2P 打洞、官方账号与中转信令）会主动探测并优先绑定本机真实物理网卡发起，因此这些连接可能绕过 VPN 虚拟网卡而通过本机物理网络出口发出。</p><p>Android 端的屏幕文字识别等功能可能调用端侧本地推理组件（例如 Google ML Kit 本地模型）在手机本地完成处理，不会自动将识别内容上传至胖嘟官网。</p></section>
+  <section id="withdraw"><h2>查询或撤回反馈</h2><p>使用反馈单号和查询凭证，可查看处理状态与回复，或撤回已提交内容。请妥善保管这两项信息。服务端使用校验值核验凭证。</p><p>撤回会从在线数据库移除这条反馈及其联系方式、回复。历史备份中的记录随备份轮换清除。保留的反馈供管理员处理问题或建议使用。</p><a class="action outline" href="index.html#lookup">查询我的反馈</a></section>
+</main>
+<footer class="wrap account-footer"><a href="index.html">胖嘟首页</a><a href="index.html#feedback">意见反馈</a></footer>
+</body>
+</html>

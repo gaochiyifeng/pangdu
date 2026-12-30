@@ -1,0 +1,22 @@
+Pangdu experimental background display helper
+
+ShellContext.java is adapted from Mika at commit f35ee9e75070cdc9617c5020230c30eef69029c3:
+https://github.com/wangzan101/Mika
+Copyright 2026 wangzan101
+
+Mika's ShellContext contains portions adapted from scrcpy:
+https://github.com/Genymobile/scrcpy
+Copyright (C) 2018 Genymobile
+Copyright (C) 2018-2024 Romain Vimont
+
+These portions are licensed under Apache License 2.0, included as LICENSE.
+BinderHandoff.java adapts the Binder-via-ContentProvider handoff design and portions
+of HelperProcess.kt / HelperHub.kt from Mika commit
+188ffe4205d860775b0e8cf6d1ecec9465fe33e8 (Copyright 2026 wangzan101, Apache-2.0).
+Pangdu modifications translate the handoff to a standalone Java helper, pin the
+installed APK SHA-256, enforce caller UID/PID and rotating one-use handoff nonces,
+and use a bounded read-only SharedMemory response with a fixed operation set and
+the existing activation package allowlist. LocalSocket remains shell-probe-only.
+No arbitrary shell execution, root backend, unlock flow, permission restoration or
+wireless-ADB pairing implementation is included. The app-side bridge files are
+independent implementations of this restricted protocol.

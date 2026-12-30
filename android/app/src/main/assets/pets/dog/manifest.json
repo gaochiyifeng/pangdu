@@ -1,0 +1,117 @@
+{
+  "id": "dog",
+  "name": "胖嘟狗",
+  "version": 1,
+  "quality": "low",
+  "slider_order": 2,
+  "anchor": {
+    "x": 0.5,
+    "y": 0.85
+  },
+  "box": {
+    "w": 0.68,
+    "h": 0.88
+  },
+  "actions": {
+    "idle": {
+      "file": "actions/idle.webp",
+      "loop": true,
+      "speed_dp_s": 0.0
+    },
+    "blink": {
+      "file": "actions/blink.webp",
+      "loop": false,
+      "speed_dp_s": 0.0
+    },
+    "look": {
+      "file": "actions/look.webp",
+      "loop": false,
+      "speed_dp_s": 0.0
+    },
+    "wave": {
+      "file": "actions/wave.webp",
+      "loop": false,
+      "speed_dp_s": 0.0
+    },
+    "walk": {
+      "file": "actions/walk.webp",
+      "loop": true,
+      "speed_dp_s": 60.0
+    },
+    "sit": {
+      "file": "actions/sit.webp",
+      "loop": false,
+      "speed_dp_s": 0.0
+    },
+    "sleep": {
+      "file": "actions/sleep.webp",
+      "loop": true,
+      "speed_dp_s": 0.0
+    },
+    "happy": {
+      "file": "actions/happy.webp",
+      "loop": false,
+      "speed_dp_s": 0.0
+    },
+    "think": {
+      "file": "actions/think.webp",
+      "loop": true,
+      "speed_dp_s": 0.0
+    },
+    "work": {
+      "file": "actions/work.webp",
+      "loop": true,
+      "speed_dp_s": 0.0
+    },
+    "raise": {
+      "file": "actions/raise.webp",
+      "loop": true,
+      "speed_dp_s": 0.0
+    },
+    "cheer": {
+      "file": "actions/cheer.webp",
+      "loop": false,
+      "speed_dp_s": 0.0
+    },
+    "sad": {
+      "file": "actions/sad.webp",
+      "loop": false,
+      "speed_dp_s": 0.0
+    },
+    "angry": {
+      "file": "actions/angry.webp",
+      "loop": false,
+      "speed_dp_s": 0.0
+    },
+    "peek": {
+      "file": "actions/peek.webp",
+      "loop": true,
+      "speed_dp_s": 0.0
+    },
+    "effort1": {
+      "file": "actions/effort1.webp",
+      "loop": true,
+      "speed_dp_s": 0.0
+    },
+    "effort2": {
+      "file": "actions/effort2.webp",
+      "loop": true,
+      "speed_dp_s": 0.0
+    },
+    "effort3": {
+      "file": "actions/effort3.webp",
+      "loop": true,
+      "speed_dp_s": 0.0
+    },
+    "effort4": {
+      "file": "actions/effort4.webp",
+      "loop": true,
+      "speed_dp_s": 0.0
+    },
+    "effort5": {
+      "file": "actions/effort5.webp",
+      "loop": true,
+      "speed_dp_s": 0.0
+    }
+  }
+}

@@ -1,0 +1,24 @@
+.voice-panel { color:var(--ink); }
+.voice-intro { text-align:center; padding:14px 0 22px; }
+.voice-orb {
+  display:inline-grid; place-items:center; width:72px; height:72px; margin:9px 0 19px;
+  color:white; border-radius:50%;
+  background:linear-gradient(130deg,#7191f9 0%,var(--plum) 70%,#964ce8);
+  box-shadow:0 0 0 7px var(--tint),0 7px 30px var(--glow),inset 0 2px 4px #ffffff78;
+}
+.voice-intro h3 { font-size:21px; line-height:1.4; overflow-wrap:anywhere; }
+.voice-intro .panel-note { margin:6px 0 17px!important; font-size:13px; }
+.phone-screen .voice-intro .solid-button { width:auto; padding:0 24px; border-radius:24px; margin:auto; }
+.voice-options { padding:0 15px; background:var(--sheet); border:1px solid var(--line); border-radius:21px; }
+.voice-options .choice { padding-block:10px; }
+.voice-options .choice:last-child { border-bottom:0!important; }
+.voice-options .choice small { color:var(--muted); font-size:12px; line-height:1.5; }
+.voice-panel .voice-android {
+  display:flex; gap:6px; justify-content:center; align-items:center; min-height:48px;
+  margin-top:9px; color:var(--brand); font-size:13px;
+}
+@media (max-height:640px) {
+  .voice-intro { padding:0 0 13px; }
+  .voice-orb { width:52px; height:52px; margin-bottom:12px; }
+  .voice-orb svg { width:28px; height:28px; }
+}

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pangdu 胖嘟 — 跨设备 AI 工作台 &amp; 原生 60FPS 远程桌面引擎</title>
+  <meta name="description" content="100% 纯自研 GNU GPL-3.0 + 商业双许可跨设备 AI 工作台、多电脑 AI CLI 总指挥与 60FPS 硬件双向远控引擎（PangduStream v1）。">
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-soft: #eef0f8;
+      --text: #0f172a;
+      --muted: #52607a;
+      --border: rgba(15, 23, 42, 0.08);
+      --accent: #5243e8;
+      --accent-soft: rgba(82, 67, 232, 0.10);
+      --ok: #10b981;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+      --radius: 18px;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1020;
+        --surface: #12182d;
+        --surface-soft: #1a223d;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --border: rgba(255, 255, 255, 0.09);
+        --accent: #818cf8;
+        --accent-soft: rgba(129, 140, 248, 0.14);
+        --shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; text-decoration: none; color: var(--text); }
+    .brand-dot { width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, #635bff, #22d3ee); }
+    .nav-links { display: flex; gap: 22px; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; }
+    .nav-links a:hover { color: var(--accent); }
+    .hero { padding: 56px 0 36px; text-align: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+      font-size: 13px; font-weight: 700; margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 16px; }
+    .hero p { max-width: 720px; margin: 0 auto 28px; color: var(--muted); font-size: 17px; }
+    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 36px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px; border-radius: 12px; font-weight: 700; font-size: 15px;
+      text-decoration: none; transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 10px 24px rgba(82, 67, 232, 0.28); }
+    .btn-ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .hero-banner { width: 100%; max-width: 980px; border-radius: 20px; box-shadow: var(--shadow); margin: 0 auto; display: block; }
+    .metrics {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px; margin: 32px 0 48px;
+    }
+    .metric {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 18px 20px; text-align: center; box-shadow: var(--shadow);
+    }
+    .metric strong { display: block; font-size: 24px; color: var(--accent); }
+    .metric span { font-size: 13px; color: var(--muted); }
+    section { padding: 36px 0; }
+    h2 { font-size: 26px; margin-bottom: 18px; letter-spacing: -0.01em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow);
+    }
+    .card h3 { font-size: 18px; margin-bottom: 10px; }
+    .card p { font-size: 14.5px; color: var(--muted); }
+    table {
+      width: 100%; border-collapse: collapse; background: var(--surface);
+      border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14.5px; }
+    th { background: var(--surface-soft); font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    .tag { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--accent-soft); color: var(--accent); }
+    .tag-ok { background: rgba(16, 185, 129, 0.14); color: var(--ok); }
+    pre {
+      background: var(--code-bg); color: var(--code-fg);
+      padding: 18px 20px; border-radius: 14px; overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px;
+      line-height: 1.6;
+    }
+    footer {
+      margin-top: 48px; padding: 28px 0 44px;
+      border-top: 1px solid var(--border); color: var(--muted); font-size: 13.5px; text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#"><span class="brand-dot"></span>Pangdu · 胖嘟</a>
+      <nav class="nav-links">
+        <a href="#features">核心特性</a>
+        <a href="#platforms">5 端矩阵</a>
+        <a href="#quickstart">3 分钟自建</a>
+        <a href="#security">安全架构</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="pill">GNU GPL-3.0 + 商业双许可 · 100% 纯自研内核 · 零 AGPL 传染</div>
+      <h1>把手机变成多电脑 AI 总指挥<br>&amp; 60FPS 原生远控工作台</h1>
+      <p>
+        胖嘟（Pangdu）将多模型 AI 工作台、多台电脑 AI CLI 并发编排、安卓无 Root 执行内核，与纯自研
+        <code>PangduStream v1</code> 60FPS 硬件级远控引擎融为一体。零个人服务锁定，30 秒自建私服。
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#quickstart">30 秒一键自建服务端</a>
+        <a class="btn btn-ghost" href="#platforms">查看 5 平台编译包</a>
+      </div>
+      <img class="hero-banner" src="assets/hero-banner.png" alt="胖嘟 Pangdu Hero Banner">
+    </section>
+
+    <div class="metrics">
+      <div class="metric"><strong>76+ FPS</strong><span>1080p DXGI + MF GPU 硬编</span></div>
+      <div class="metric"><strong>~430 KB</strong><span>Windows 原生抓屏编码器</span></div>
+      <div class="metric"><strong>~3.0 MB</strong><span>Go 标准库单文件服务端</span></div>
+      <div class="metric"><strong>X25519</strong><span>端到端 AES-256-GCM 盲转</span></div>
+      <div class="metric"><strong>5 平台</strong><span>Server / Android / Win / Mac / iOS</span></div>
+    </div>
+
+    <section id="features">
+      <h2>为什么选择胖嘟</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>⚡ 纯自研 PangduStream v1 引擎</h3>
+          <p>Windows C++17 DXGI/MF、Go 标准库零依赖 E2EE/打洞网络层、Android MediaCodec 零拷贝硬解、macOS ScreenCaptureKit 与 iOS VideoToolbox 原生渲染，彻底告别沉重封装与 AGPL 传染。</p>
+        </div>
+        <div class="card">
+          <h3>🎯 跨网 IPv6 / IPv4 预打洞与热升级</h3>
+          <p>内置纯标准库 UPnP IGD / NAT-PMP 自动端口映射、公网 IPv6 双向打洞、128 路双边生日悖论 + 步长预测打洞、<code>WarmPunchPool</code> 0 中继热洞、持续周期性 DISCO 后台无感升直连，以及 Windows <code>IP_UNICAST_IF</code> 物理网卡绑定防 TUN 劫持。</p>
+        </div>
+        <div class="card">
+          <h3>🤖 多模型工作台 + 多 PC AI 总指挥</h3>
+          <p>BYOK 自由切换 Claude / Gemini / GPT / 自建模型，Spaces + Artifacts 产物实时预览，手机并发驱动多台电脑上的 Claude Code、Codex、Gemini CLI 与终端审批。</p>
+        </div>
+        <div class="card">
+          <h3>🔐 登录自动发现电脑 &amp; 零知识强制鉴权</h3>
+          <p>登录同一账号即可自动列出名下全部在线/离线电脑（支持远程解绑，新手机仅首次输一次电脑密码，服务端零密码存储）；搭配 <code>pdt1</code> 短时 HMAC 票据、防抢占与管理员独占内测分发。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="platforms">
+      <h2>全平台发行包矩阵（5 大平台 CI 自动出包）</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>平台包</th>
+            <th>核心技术栈</th>
+            <th>产物格式</th>
+            <th>构建方式</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>服务端 (Linux)</strong></td>
+            <td>Go 标准库 + Python FastAPI / WebSocket + Docker</td>
+            <td><code>pangdu-stream-server</code> (amd64/arm64) + Compose</td>
+            <td><span class="tag tag-ok">本地 / Actions CI</span></td>
+          </tr>
+          <tr>
+            <td><strong>Android 客户端</strong></td>
+            <td>Kotlin Compose + MediaCodec 60FPS + Mika</td>
+            <td><code>.apk</code> (ARM64 R8 + Baseline Profile)</td>
+            <td><span class="tag tag-ok">本地 / Actions CI</span></td>
+          </tr>
+          <tr>
+            <td><strong>Windows 桌面端</strong></td>
+            <td>C# (.NET 4.8) + C++17 DXGI/MF + Go Host</td>
+            <td><code>.zip</code> 便携单包</td>
+            <td><span class="tag tag-ok">本地 / Actions CI</span></td>
+          </tr>
+          <tr>
+            <td><strong>macOS 桌面端</strong></td>
+            <td>Swift ScreenCaptureKit + VideoToolbox + Go Host</td>
+            <td><code>.dmg</code> / <code>.zip</code> (arm64 + x86_64)</td>
+            <td><span class="tag">Actions macos-latest</span></td>
+          </tr>
+          <tr>
+            <td><strong>iOS / iPadOS 端</strong></td>
+            <td>SwiftUI + VideoToolbox + Metal + CryptoKit</td>
+            <td>未签名 <code>.ipa</code> / Xcode 工程</td>
+            <td><span class="tag">Actions macos-latest</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="quickstart">
+      <h2>30 秒一键自建服务端</h2>
+      <pre><code>cd server
+chmod +x install.sh
+
+# 基础模式：启动信令 + STUN + UDP/TCP 盲中继 + 自动 TLS
+./install.sh --name="My-Node" --region="SELF" --domain="relay.example.com"
+
+# 团队模式：附带官网登录、强制中继鉴权票据与管理员内测发放后台
+./install.sh --with-portal --name="My-Node" --domain="portal.example.com"
+docker exec -it pangdu-portal python3 -m pangdu_portal.admin_cli create-admin --email admin@example.com</code></pre>
+    </section>
+
+    <section id="security">
+      <h2>开源洁净与安全边界</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>零硬编码、零隐私资产</h3>
+          <p>每次 CI 自动运行 <code>tools/verify_opensource_clean.py</code>，严格阻断任何个人服务器 IP、域名、私钥、API Key、二进制包与第三方 AGPL 代码入库。</p>
+        </div>
+        <div class="card">
+          <h3>GNU GPL-3.0 + 商业双许可与商标保留</h3>
+          <p>全部自研代码实行 GNU GPL-3.0 开源（个人学习与开源二次开发免费；闭源商用/OEM 请联系获取胖嘟商业授权）；“胖嘟 / Pangdu” 品牌名称与未开源角色形象保留独占商标权。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Copyright &copy; 2026 Pangdu (胖嘟) · GNU GPL-3.0 + Commercial Dual-License · 100% Clean-Room &amp; Zero-AGPL
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,85 @@
+{
+  "checked": "2026-11-07",
+  "evidence": "build-v0009-dependencies.log",
+  "artifacts": [
+    {
+      "coordinate": "androidx.documentfile:documentfile:1.0.1",
+      "artifact": "documentfile-1.0.1.aar",
+      "bytes": 11278,
+      "sha256": "9c53d24ce55e7836b44e5a85b3f6fa006fdf8742d4a1a80d8d432deea66108d1"
+    },
+    {
+      "coordinate": "dev.rikka.shizuku:api:13.1.5",
+      "artifact": "api-13.1.5.aar",
+      "bytes": 24652,
+      "sha256": "4def9bde498ef8626614c2fc5db9af4749c86f16f6c33e3f5658d35e70bab59b"
+    },
+    {
+      "coordinate": "dev.rikka.shizuku:provider:13.1.5",
+      "artifact": "provider-13.1.5.aar",
+      "bytes": 7056,
+      "sha256": "b0f18cd9812464ec171c53cac93a819fe411718a3965c311f01eb4de265381b3"
+    },
+    {
+      "coordinate": "dev.rikka.shizuku:aidl:13.1.5",
+      "artifact": "aidl-13.1.5.aar",
+      "bytes": 23673,
+      "sha256": "33fe7191cdd69fcb66d649264f3b0c47acb2f3d6343afc05b98dbbff6f221963"
+    },
+    {
+      "coordinate": "dev.rikka.shizuku:shared:13.1.5",
+      "artifact": "shared-13.1.5.aar",
+      "bytes": 2614,
+      "sha256": "4659642c9339be0a26e9c65bb8648f7ad6d8f4a465f557993ccbc78802381635"
+    },
+    {
+      "coordinate": "com.github.topjohnwu.libsu:core:6.0.0",
+      "artifact": "core-6.0.0.aar",
+      "bytes": 40221,
+      "sha256": "a1ca5a8adb9ab11c42b71fc2d2a61b5a95cb4cdd06df0eb8c204c06813c2bb5b"
+    },
+    {
+      "coordinate": "com.github.topjohnwu.libsu:service:6.0.0",
+      "artifact": "service-6.0.0.aar",
+      "bytes": 41331,
+      "sha256": "528bbcc3f057e8b5ea6f69a2deea1e0ff536880602e99e98763d7b74cf1d0659"
+    },
+    {
+      "coordinate": "com.github.MuntashirAkon:libadb-android:3.1.1",
+      "artifact": "libadb-android-3.1.1.aar",
+      "bytes": 60368,
+      "sha256": "e6fcb495a20a507ca4a125afc9c554e838a84b3a15fbcc29f7deafd0f88bbb58"
+    },
+    {
+      "coordinate": "com.github.MuntashirAkon.spake2-java:spake2-android:2.2.1",
+      "artifact": "spake2-android-2.2.1.aar",
+      "bytes": 87680,
+      "sha256": "8798fb6c04b5d53a6307ed9481e9afe563227abd4e8b9e917c8514fa850071bb"
+    },
+    {
+      "coordinate": "org.conscrypt:conscrypt-android:2.5.3",
+      "artifact": "conscrypt-android-2.5.3.aar",
+      "bytes": 3750771,
+      "sha256": "551ae4e301c571760d1791e647db6ed1dcb10d34dcae7aa12b67f220f2ce98d1"
+    },
+    {
+      "coordinate": "org.bouncycastle:bcpkix-jdk15to18:1.81",
+      "artifact": "bcpkix-jdk15to18-1.81.jar",
+      "bytes": 1157196,
+      "sha256": "aa204a0c8b5f5564bf2b1a055e2550534b24217b23f63ea4cb762c908ff811d9"
+    },
+    {
+      "coordinate": "org.bouncycastle:bcutil-jdk15to18:1.81",
+      "artifact": "bcutil-jdk15to18-1.81.jar",
+      "bytes": 710338,
+      "sha256": "82fc2c3bc17c06a6fc4e28b73adf1601a01b91a97f7b72c0cfbabaf8bf1f3fe7"
+    },
+    {
+      "coordinate": "org.bouncycastle:bcprov-jdk15to18:1.81",
+      "artifact": "bcprov-jdk15to18-1.81.jar",
+      "bytes": 7103837,
+      "sha256": "0ef9c4d9536719aaa1c92a7c694d87981fa9d4d64dd9479cc322a08aebbc651e"
+    }
+  ],
+  "conscryptBundledBoringSSL": "49f0329110a1d93a5febc2bceceedc655d995420"
+}

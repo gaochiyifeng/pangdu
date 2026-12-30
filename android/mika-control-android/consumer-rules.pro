@@ -1,0 +1,5 @@
+-keep class com.wangzan101.mika.shell.HelperMain { public static void main(java.lang.String[]); }
+-keep class com.wangzan101.mika.cap.phone.shell.HelperProcess { public static void main(java.lang.String[]); }
+-keep class com.wangzan101.mika.shell.IMikaShell** { *; }
+-keep class com.wangzan101.mika.cap.phone.shell.HandoffProvider { *; }
+-keep class com.wangzan101.mika.cap.phone.shell.ShellContext { *; }

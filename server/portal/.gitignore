@@ -1,0 +1,12 @@
+.runtime/
+.venv/
+__pycache__/
+.pytest_cache/
+*.log
+*.db*
+.env
+*.env
+.env.*
+!.env.example
+data/
+private/

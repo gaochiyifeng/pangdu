@@ -1,0 +1,11 @@
+{
+  "version": "ecb-20261030-v1",
+  "date": "2026-10-30",
+  "source": "https://www.ecb.europa.eu/stats/eurofxref/",
+  "source_document": "https://www.ecb.europa.eu/stats/shared/pdf/eurofxref.pdf",
+  "retrieved_at": "2026-11-07",
+  "eur_usd": "1.1172",
+  "eur_cny": "7.4326",
+  "calculation": "USD/CNY = EUR/CNY divided by EUR/USD, HALF_EVEN, 12 decimal places",
+  "purpose": "Dated display reference only; not live FX, historical settlement FX, or merchant debit amount."
+}

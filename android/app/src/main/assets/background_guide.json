@@ -1,0 +1,31 @@
+{
+  "VIVO": [
+    {"step":"START","hint":"在权限管理中查找自启动，按需允许胖嘟。","targets":["com.vivo.permissionmanager/com.vivo.permissionmanager.activity.BgStartUpManagerActivity","com.iqoo.secure/com.iqoo.secure.ui.phoneoptimize.BgStartUpManager"]},
+    {"step":"POWER","hint":"在电池设置中查找后台耗电管理，检查胖嘟的后台高耗电限制。"},
+    {"step":"RECENTS","hint":"打开最近任务，查看胖嘟卡片菜单中的锁定选项。"}
+  ],
+  "OPPO": [
+    {"step":"START","hint":"在自启动管理或关联启动中查找胖嘟。","targets":["com.coloros.safecenter/com.coloros.safecenter.permission.startup.StartupAppListActivity","com.coloros.safecenter/com.coloros.safecenter.startupapp.StartupAppListActivity","com.oneplus.security/com.oneplus.security.chainlaunch.view.ChainLaunchAppListActivity"]},
+    {"step":"POWER","hint":"打开应用耗电管理，检查胖嘟是否允许后台运行。"},
+    {"step":"RECENTS","hint":"打开最近任务，在胖嘟卡片菜单中查找锁定。"}
+  ],
+  "XIAOMI": [
+    {"step":"START","hint":"在手机管家的自启动管理中找到胖嘟。","targets":["com.miui.securitycenter/com.miui.permcenter.autostart.AutoStartManagementActivity"]},
+    {"step":"POWER","hint":"打开应用智能省电，长任务中断时检查是否需选择无限制。"},
+    {"step":"RECENTS","hint":"打开最近任务，长按胖嘟卡片查看锁定选项。"}
+  ],
+  "HONOR": [
+    {"step":"START","hint":"在应用启动管理中找到胖嘟。手动管理可分别检查自启动、关联启动和后台活动。","targets":["com.hihonor.systemmanager/com.hihonor.systemmanager.startupmgr.ui.StartupNormalAppListActivity","com.huawei.systemmanager/com.huawei.systemmanager.startupmgr.ui.StartupNormalAppListActivity"]},
+    {"step":"POWER","hint":"在应用耗电详情中查看胖嘟的后台活动限制。"}
+  ],
+  "HUAWEI": [
+    {"step":"START","hint":"在应用启动管理中查找胖嘟，按需查看手动管理选项。","targets":["com.huawei.systemmanager/com.huawei.systemmanager.startupmgr.ui.StartupNormalAppListActivity","com.huawei.systemmanager/com.huawei.systemmanager.appcontrol.activity.StartupAppControlActivity"]},
+    {"step":"POWER","hint":"在电池设置中检查胖嘟是否允许后台活动。"}
+  ],
+  "SAMSUNG": [
+    {"step":"POWER","hint":"在电池的后台使用限制中，检查胖嘟是否被放入深度休眠应用。","targets":["com.samsung.android.lool/com.samsung.android.sm.ui.battery.BatteryActivity","com.samsung.android.lool/com.samsung.android.sm.battery.ui.BatteryActivity","com.samsung.android.sm/com.samsung.android.sm.ui.battery.BatteryActivity"]}
+  ],
+  "ANDROID": [
+    {"step":"POWER","hint":"在应用信息中选择电池或电量使用，检查胖嘟的后台活动限制。"}
+  ]
+}

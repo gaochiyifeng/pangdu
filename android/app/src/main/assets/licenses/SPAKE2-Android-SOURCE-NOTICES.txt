@@ -1,0 +1,24 @@
+FILE: spake2-java-7615ddd680b990e14513ebb66eac4cb0dbf82464/android/src/main/cpp/spake2_jni.cpp
+/*
+ * Copyright (C) 2021 Muntashir Al-Islam
+ *
+ * Licensed according to the LICENSE file in this repository.
+ */
+
+------------------------------------------------------------
+
+FILE: spake2-java-7615ddd680b990e14513ebb66eac4cb0dbf82464/android/src/main/java/io/github/muntashirakon/crypto/spake2/Spake2Context.java
+/*
+ * Copyright (C) 2021 Muntashir Al-Islam
+ *
+ * Licensed according to the LICENSE file in this repository.
+ */
+
+------------------------------------------------------------
+
+FILE: spake2-java-7615ddd680b990e14513ebb66eac4cb0dbf82464/android/src/main/java/io/github/muntashirakon/crypto/spake2/Spake2Role.java
+/*
+ * Copyright (C) 2021 Muntashir Al-Islam
+ *
+ * Licensed according to the LICENSE file in this repository.
+ */

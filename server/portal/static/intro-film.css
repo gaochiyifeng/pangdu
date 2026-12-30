@@ -1,0 +1,178 @@
+/* One clock keeps the cast, scenery and wordmark together when the shell waits for images. */
+.intro-screen .panel-head { display:none!important; }
+.intro-screen .panel-body { flex:1; min-height:0; overflow:hidden; padding:0; }
+.panel.intro-screen:not([data-playing="true"]) { animation-play-state:paused; }
+.pd-film {
+  --film-ground:#f6f0ed; --film-paper:var(--paper,#fbf9f6);
+  --film-clock:var(--film-duration,4800ms) ease-in-out both;
+  position:relative; flex:1; min-width:0; min-height:0; width:100%; isolation:isolate;
+  overflow:hidden; background:var(--film-paper); color:#4f365d; user-select:none;
+}
+.pd-film[data-role="dog"] { --film-ground:#eef3e9; }
+.pd-film[data-role="classic"] { --film-ground:#f4f0f5; }
+.pd-film-set,.pd-film-brand,.pd-film-land,.pd-film-cast,.pd-film-petals { position:absolute; inset:0; width:100%; height:100%; }
+.pd-film-set { overflow:hidden; background:var(--film-ground); animation:pd-film-set var(--film-clock); }
+.pd-film-land { overflow:visible; animation:pd-film-parallax var(--film-clock); }
+.pd-film-brand { display:grid; place-items:center; pointer-events:none; animation:pd-film-brand var(--film-clock); }
+.pd-film-brand>div { display:flex; align-items:center; gap:11px; }
+.pd-film-brand img { display:block; width:43px; height:43px; }
+.pd-film-brand strong { margin:0; font:700 30px/1.15 system-ui,sans-serif; letter-spacing:0; color:inherit; }
+.pd-film-cast { display:flex; align-items:flex-end; justify-content:center; height:68%; pointer-events:none; }
+
+.pd-film-performer {
+  position:relative; width:min(82%,45dvh,350px); aspect-ratio:512/588;
+  transform-origin:50% 91%; will-change:transform,opacity;
+  animation:pd-film-sister var(--film-clock);
+}
+.pd-film-performer::before {
+  content:""; position:absolute; left:31%; right:31%; bottom:5.2%; height:2.4%;
+  border-radius:50%; background:#88768436; filter:blur(2.5px);
+  will-change:transform,opacity;
+  animation:pd-shadow-sister var(--film-clock);
+}
+.pd-film[data-role="dog"] .pd-film-performer {
+  width:min(78%,43dvh,330px);
+  animation-name:pd-film-dog;
+}
+.pd-film[data-role="dog"] .pd-film-performer::before {
+  left:26%; right:26%; bottom:6.0%;
+  animation-name:pd-shadow-dog;
+}
+.pd-film[data-role="classic"] .pd-film-performer {
+  width:min(74%,42dvh,316px);
+  animation-name:pd-film-classic;
+}
+.pd-film[data-role="classic"] .pd-film-performer::before {
+  left:30%; right:30%; bottom:5.0%;
+  animation-name:pd-shadow-classic;
+}
+
+/* 3D Unified Character: 100% 全彩 PBR 真实步态入场与热情招手（白模仅为内部制作过程，用户端全流程纯全彩呈现，零白模暴露、零闪烁、零残影） */
+.pd-model {
+  position:absolute; inset:0; display:block; width:100%; height:100%;
+  object-fit:contain; pointer-events:none; will-change:transform,opacity,filter;
+}
+.pd-model-white {
+  z-index:1;
+  opacity:0!important;
+  pointer-events:none;
+  display:none;
+}
+.pd-model-color {
+  z-index:2;
+  opacity:1!important;
+}
+  z-index:2;
+  animation:pd-color-dress var(--film-clock);
+}
+
+.pd-film-butterfly { position:absolute; width:32px; height:24px; left:60%; top:35%; overflow:visible; animation:pd-film-flight var(--film-clock); }
+.pd-film-butterfly g { transform-origin:50% 70%; animation:pd-film-wings var(--film-clock); }
+.pd-film-paws { position:absolute; width:27%; height:auto; left:3%; top:64%; animation:pd-film-paws var(--film-clock); }
+.pd-film-curtain { transform-box:view-box; transform-origin:0 0; animation:pd-film-curtain var(--film-clock); }
+.pd-film-curtain-r { transform-origin:100% 0; }
+.pd-film-petals i { position:absolute; top:19%; left:62%; width:6px; height:15px; border-radius:85% 15% 80% 15%; background:#ab8cab; --drift:32px; --fall:103px; animation:pd-film-petal var(--film-clock); }
+.pd-film-petals i:nth-child(2) { top:29%; left:27%; width:5px; height:11px; --drift:-19px; --fall:63px; background:#c1a6b6; }
+.pd-film-petals i:nth-child(3) { top:25%; left:75%; width:5px; height:10px; --drift:-14px; --fall:151px; background:#b4a0b8; }
+.intro-screen:not([data-playing="true"]) .pd-film * { animation-play-state:paused; }
+
+@keyframes pd-film-dissolve { 0%,91% { opacity:1; } 100% { opacity:0; } }
+@keyframes pd-film-brand {
+  0% { transform:translateY(0) scale(.94); opacity:1; }
+  16% { transform:translateY(0) scale(1); opacity:1; }
+  40%,84% { transform:translateY(25%) scale(.77); opacity:1; }
+  98%,100% { transform:translateY(25%) scale(.77); opacity:0; }
+}
+@keyframes pd-film-set { 0%,8% { opacity:0; } 28%,84% { opacity:1; } 100% { opacity:0; } }
+@keyframes pd-film-parallax { 0%,12% { transform:scale(1.08) translateY(.8%); } 68%,100% { transform:scale(1); } }
+
+/* 3D 全彩呈现（用户全流程观赏全彩真步态行走与热情招手） */
+@keyframes pd-white-stage {
+  0%,100% { opacity:0; }
+}
+
+@keyframes pd-color-dress {
+  0%,100% { opacity:1; filter:none; transform:none; }
+}
+
+/* 1. Walk-in stage motion (left entry) */
+@keyframes pd-film-sister {
+  0% { opacity:1; transform:translate3d(-36%,0,0); }
+  10% { transform:translate3d(-28%,0,0); }
+  22% { transform:translate3d(-18%,0,0); }
+  34% { transform:translate3d(-9%,0,0); }
+  44% { transform:translate3d(-2%,0,0); }
+  50%,100% { opacity:1; transform:translate3d(0,0,0); }
+}
+@keyframes pd-shadow-sister {
+  0% { transform:scaleX(.82); opacity:.45; }
+  20% { transform:scaleX(.90); opacity:.65; }
+  45%,100% { transform:scaleX(1); opacity:.88; }
+}
+
+/* 2. 胖嘟狗 (dog): 4足真实小狗步态平稳走入 (前后四爪交替落地，绝不一弹一弹) -> 到达中心软萌坐定 -> 挥爪摇尾巴 */
+@keyframes pd-film-dog {
+  0% { opacity:1; transform:translate3d(-38%,0,0); }
+  10% { transform:translate3d(-29%,0,0); }
+  22% { transform:translate3d(-19%,0,0); }
+  34% { transform:translate3d(-10%,0,0); }
+  44% { transform:translate3d(-2.5%,0,0); }
+  50%,100% { opacity:1; transform:translate3d(0,0,0); }
+}
+@keyframes pd-shadow-dog {
+  0% { transform:scaleX(.80); opacity:.40; }
+  20% { transform:scaleX(.90); opacity:.65; }
+  45%,100% { transform:scaleX(1); opacity:.88; }
+}
+
+/* 3. Walk-in stage motion (right entry) */
+@keyframes pd-film-classic {
+  0% { opacity:1; transform:translate3d(34%,0,0); }
+  10% { transform:translate3d(26%,0,0); }
+  22% { transform:translate3d(17%,0,0); }
+  34% { transform:translate3d(8%,0,0); }
+  44% { transform:translate3d(2%,0,0); }
+  50%,100% { opacity:1; transform:translate3d(0,0,0); }
+}
+@keyframes pd-shadow-classic {
+  0% { transform:scaleX(.82); opacity:.45; }
+  20% { transform:scaleX(.90); opacity:.65; }
+  45%,100% { transform:scaleX(1); opacity:.88; }
+}
+
+@keyframes pd-film-flight {
+  0%,18% { opacity:0; transform:translate(-105px,28px) rotate(-16deg); }
+  29% { opacity:1; transform:translate(-69px,-9px) rotate(10deg); }
+  43% { transform:translate(-19px,13px) rotate(-13deg); }
+  56% { transform:translate(1px,-4px) rotate(18deg); }
+  69% { transform:translate(14px,4px) rotate(-7deg); opacity:1; }
+  88%,100% { transform:translate(50px,-34px) rotate(15deg); opacity:0; }
+}
+@keyframes pd-film-wings {
+  18%,29%,39%,49%,60%,71%,84% { transform:scaleX(.43); }
+  24%,34%,44%,55%,65%,77% { transform:scaleX(1); }
+}
+@keyframes pd-film-paws { 0%,23% { opacity:0; } 48%,66% { opacity:.82; } 85%,100% { opacity:0; } }
+@keyframes pd-film-curtain { 0%,15% { transform:scaleX(1.26); } 56%,100% { transform:scaleX(.76); } }
+@keyframes pd-film-petal {
+  0%,27% { transform:translate(0,-12px) rotate(-51deg); opacity:0; }
+  44% { opacity:.9; }
+  76% { opacity:.75; }
+  94%,100% { transform:translate(var(--drift),var(--fall)) rotate(93deg); opacity:0; }
+}
+
+/* Reduced motion support */
+.less-motion .panel.intro-screen,.less-motion .pd-film *, .pd-film[data-still] * { animation:none!important; }
+.less-motion .pd-film-performer,.pd-film[data-still] .pd-film-performer { transform:none!important; opacity:1!important; }
+.less-motion .pd-model-white,.pd-film[data-still] .pd-model-white { display:none!important; }
+.less-motion .pd-model-color,.pd-film[data-still] .pd-model-color { opacity:1!important; clip-path:none!important; filter:none!important; }
+.less-motion .pd-film-brand,.pd-film[data-still] .pd-film-brand { transform:translateY(25%) scale(.77); }
+.less-motion .pd-film :is(.pd-film-petals,.pd-film-butterfly,.pd-film-paws),.pd-film[data-still] :is(.pd-film-petals,.pd-film-butterfly,.pd-film-paws) { display:none; }
+@media (prefers-reduced-motion:reduce) {
+  .panel.intro-screen,.pd-film * { animation:none!important; }
+  .pd-film-performer { transform:none!important; opacity:1!important; }
+  .pd-model-white { display:none!important; }
+  .pd-model-color { opacity:1!important; clip-path:none!important; filter:none!important; }
+  .pd-film-brand { transform:translateY(25%) scale(.77); }
+  .pd-film :is(.pd-film-petals,.pd-film-butterfly,.pd-film-paws) { display:none; }
+}

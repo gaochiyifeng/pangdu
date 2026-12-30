@@ -1,0 +1,4 @@
+:host{position:relative;display:block;contain:layout paint}
+img,canvas{position:absolute;display:block;pointer-events:none}
+img{left:50%;bottom:4%;transform:translateX(-50%);object-fit:contain}
+canvas{inset:0;width:100%;height:100%}img[hidden]{display:none}

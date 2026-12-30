@@ -1,0 +1,19 @@
+{
+  "platform": "wsgw",
+  "package": "com.sgcc.wsgw.cn",
+  "open": {
+    "uri": "",
+    "fallback": "launch_and_search"
+  },
+  "steps": [
+    {"do": "wait_text", "any": ["电费余额", "可用余额", "用电量"], "timeout_ms": 8000},
+    {
+      "do": "read",
+      "fields": {
+        "balance": "text_after:电费余额",
+        "kwh": "text_after:上月用电"
+      }
+    }
+  ],
+  "stop_words": ["去交费", "立即交费", "缴费", "立即支付", "确认支付"]
+}

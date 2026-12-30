@@ -1,0 +1,158 @@
+[
+  {
+    "kind": "climate",
+    "code": 1020,
+    "manufacturer": "Panasonic",
+    "models": "CS-CE7HKEW<br>CS-CE9HKEW<br>CS-CE12HKEW<br>CS-PC24MKF<br>CS-C24PKF"
+  },
+  {
+    "kind": "climate",
+    "code": 1021,
+    "manufacturer": "Panasonic",
+    "models": "CS-RE9GKE<br>CS-RE12GKE<br> CS-RE9PKR<br>CSCU-Z25TKR<br>CS-E9NKR"
+  },
+  {
+    "kind": "climate",
+    "code": 1061,
+    "manufacturer": "LG",
+    "models": "Unknown model"
+  },
+  {
+    "kind": "climate",
+    "code": 1081,
+    "manufacturer": "Hitachi",
+    "models": "RAC-10EH1<br>RAC-18EH1<br>RAS-10EH1<br>RAS-10EH3<br>RAS-18EH1"
+  },
+  {
+    "kind": "climate",
+    "code": 1100,
+    "manufacturer": "Daikin",
+    "models": "FTXS25CVMB<br>FTXS35CVMB<br>FTXS60BVMB<br>FVXS25BVMB<br>FTXP25N (Perfera)"
+  },
+  {
+    "kind": "climate",
+    "code": 1101,
+    "manufacturer": "Daikin",
+    "models": "FTXS20LVMA<br>FTXS25LVMA<br>FTXS35LVMA<br>FTXS46LVMA<br>FTXS50LVMA<br>FTXS60LVMA<br>FTXS71LVMA<br>FTXS85LVMA<br>FTXS95LVMA<br>FTXM35M<br>FVXM35F<br>FVXS50FV1B<br> FTXL35J2V1B<br>FTXM25UVMA<br>FTXM35UVMA<br>FTXD25DVMA<br>FTXS35G2V1B<br>FTXM71UVMA<br>FTM09PV2S<br>FTXM35QVMA"
+  },
+  {
+    "kind": "climate",
+    "code": 1120,
+    "manufacturer": "Mitsubishi Electric",
+    "models": "MSZ-GL25VGD<br>MSZ-GL35VGD<br>MSZ-GL42VGD<br>MSZ-GL50VG<br>MSZ-GL60VGD<br>MSZ-GL71VGD<br>MSZ-GL80VGD"
+  },
+  {
+    "kind": "climate",
+    "code": 1121,
+    "manufacturer": "Mitsubishi Electric",
+    "models": "MSZ-GA25VA<br>MSZ-GA35VA"
+  },
+  {
+    "kind": "climate",
+    "code": 1180,
+    "manufacturer": "Gree",
+    "models": "Unknown model"
+  },
+  {
+    "kind": "climate",
+    "code": 1181,
+    "manufacturer": "Gree",
+    "models": "Unknown model/Model: GWH09QB / YAN1F1 (Remote)"
+  },
+  {
+    "kind": "climate",
+    "code": 1260,
+    "manufacturer": "Toshiba",
+    "models": "RAS-13NKV-E / RAS-13NAV-E<br>RAS-13NKV-A / RAS-13NAV-A<br>RAS-16NKV-E / RAS-16NAV-E<br>RAS-16NKV-A / RAS-16NAV-A<br>RAS-M10SKV-E"
+  },
+  {
+    "kind": "climate",
+    "code": 1261,
+    "manufacturer": "Toshiba",
+    "models": "WH-TA05NE<br>WH-TA05LE<br>WH-TA11EJ"
+  },
+  {
+    "kind": "climate",
+    "code": 1300,
+    "manufacturer": "Sharp",
+    "models": "AY-B22DM"
+  },
+  {
+    "kind": "climate",
+    "code": 1320,
+    "manufacturer": "Haier",
+    "models": "HSU12Xc7-W<br>2XC7-G"
+  },
+  {
+    "kind": "climate",
+    "code": 1321,
+    "manufacturer": "Haier",
+    "models": "Top-Tech 14"
+  },
+  {
+    "kind": "climate",
+    "code": 1380,
+    "manufacturer": "Midea",
+    "models": "Unknown model"
+  },
+  {
+    "kind": "climate",
+    "code": 1381,
+    "manufacturer": "Midea",
+    "models": "Unknown model"
+  },
+  {
+    "kind": "climate",
+    "code": 1400,
+    "manufacturer": "Samsung",
+    "models": "Unknown model"
+  },
+  {
+    "kind": "climate",
+    "code": 1401,
+    "manufacturer": "Samsung",
+    "models": "AR##HSF/JFS##"
+  },
+  {
+    "kind": "climate",
+    "code": 1520,
+    "manufacturer": "Hisense",
+    "models": "Unknown"
+  },
+  {
+    "kind": "climate",
+    "code": 1521,
+    "manufacturer": "Hisense",
+    "models": "Unknown"
+  },
+  {
+    "kind": "climate",
+    "code": 1900,
+    "manufacturer": "TCL",
+    "models": "TAC-12CHSD/XA21I"
+  },
+  {
+    "kind": "climate",
+    "code": 1901,
+    "manufacturer": "TCL",
+    "models": "TAC-12CHSD/XA71IN"
+  },
+  {
+    "kind": "climate",
+    "code": 1960,
+    "manufacturer": "AUX",
+    "models": "Unknown"
+  },
+  {
+    "kind": "climate",
+    "code": 1961,
+    "manufacturer": "AUX",
+    "models": "AUX FREEDOM AUX-09FH"
+  },
+  {
+    "kind": "climate",
+    "code": 2780,
+    "manufacturer": "Xiaomi",
+    "models": "KFR-35G/F3C1"
+  }
+]

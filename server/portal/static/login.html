@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f7ff"><meta name="referrer" content="no-referrer">
+  <title>账号登录 · 胖嘟</title>
+  <link rel="icon" href="assets/pangdu-app.svg"><link rel="stylesheet" href="shared.css"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="accounts.css"><script defer src="accounts.js"></script>
+</head>
+<body class="public-site account-site" data-page="login">
+<a class="skip" href="#content">跳到主要内容</a>
+<header class="masthead"><div class="wrap mast-inner">
+  <a class="wordmark" href="index.html" aria-label="胖嘟首页"><span class="brand-mark" aria-hidden="true"></span><b>胖嘟</b><span class="latin-name" lang="en">Pangdu</span></a>
+  <nav class="account-nav" aria-label="官网导航"><a href="help.html">使用指南</a><a href="download.html" class="header-download">下载 Android 版</a></nav>
+</div></header>
+<main id="content" class="form-main">
+<aside class="account-art" aria-label="胖嘟">
+  <div class="prism-scene" aria-hidden="true"><i></i><i></i><img src="assets/pangdu-prism.svg" alt="" width="232" height="232"></div>
+  <p>换个模型，<br>接着聊。</p>
+  <a href="help.html#models">了解多模型聊天 <span aria-hidden="true">↗</span></a>
+</aside>
+<section class="account-panel" aria-labelledby="page-title">
+  <h1 id="page-title">登录胖嘟</h1><p class="lede">使用注册邮箱登录，管理你的设备。</p>
+  <p class="account-notice" role="status" aria-live="polite" id="alertBox" hidden></p>
+  <form id="loginForm" class="fields" method="post">
+    <div><label for="email">电子邮箱</label><input id="email" type="email" autocomplete="email" maxlength="254" required></div>
+    <div><div class="label-row"><label for="password">密码</label><a href="reset.html">忘记密码？</a></div><input id="password" type="password" autocomplete="current-password" required></div>
+    <div id="totpGroup" hidden><label for="totp">验证器动态码</label><input id="totp" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code"><p class="field-hint">输入验证器中当前显示的 6 位数字。</p></div>
+    <button type="submit" class="action solid">登录</button>
+  </form>
+  <p class="form-foot">还没有账号？ <a href="register.html">立即注册</a></p>
+</section></main>
+<footer class="wrap account-footer"><a href="index.html">胖嘟首页</a><a href="privacy.html">隐私说明</a></footer>
+</body>
+</html>
